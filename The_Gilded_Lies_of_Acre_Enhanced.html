@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b12">
+<title>The Gilded Lies of Acre — Crónicas de una ciudad condenada</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+:root{--bg:#090b12;--panel:#111722;--panel2:#171f2b;--ink:#e8e0d0;--muted:#a8a08f;--gold:#d5ad68;--gold2:#f0d69a;--red:#a94f4c;--teal:#76a99b;--line:#ffffff18;--shadow:0 24px 80px #0009}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Crimson Pro',Georgia,serif;font-size:19px;line-height:1.58;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 12% 5%,#29304788,transparent 40%),radial-gradient(ellipse at 85% 80%,#43291f55,transparent 42%),linear-gradient(180deg,#080b12,#0d1018 55%,#080a10)}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+#ambient{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.42;background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 78% 32%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 43% 73%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 91% 82%,#fff 50%,transparent 100%);background-size:240px 220px,310px 280px,370px 300px,290px 260px;animation:stars 18s linear infinite}
+@keyframes stars{50%{opacity:.7;transform:translateY(-8px)}}
+.shell{max-width:1160px;margin:auto;padding:20px 22px 70px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0 18px;border-bottom:1px solid var(--line);font-family:Inter,sans-serif}
+.brand{display:flex;align-items:center;gap:12px}.sigil{width:40px;height:40px;border:1px solid #d5ad6877;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:21px;box-shadow:0 0 24px #d5ad6822}
+.brand strong{font:600 13px Cinzel,serif;letter-spacing:.15em;color:var(--gold2);display:block}.brand small{font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}.tool{border:1px solid var(--line);background:#ffffff08;border-radius:4px;padding:7px 11px;font:500 11px Inter,sans-serif;color:var(--muted);transition:.2s}.tool:hover{border-color:var(--gold);color:var(--gold2)}
+.hero{position:relative;margin:25px 0 18px;min-height:210px;overflow:hidden;border:1px solid #d5ad6840;background:#111722;border-radius:7px;box-shadow:var(--shadow)}
+.hero-art{position:absolute;inset:0;background-size:cover;background-position:center 48%;filter:saturate(.72) brightness(.56);transform:scale(1.02);transition:transform 9s ease,filter 1s}
+.hero:hover .hero-art{transform:scale(1.08);filter:saturate(.9) brightness(.62)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090b12ee 0%,#090b12a8 48%,#090b1233 100%),linear-gradient(0deg,#090b12aa,transparent 65%)}
+.hero-copy{position:relative;z-index:1;padding:28px 30px;max-width:720px}.eyebrow{font:600 10px Inter,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}h1,h2,h3{font-family:Cinzel,serif;font-weight:500;line-height:1.25}h1{font-size:clamp(24px,4vw,39px);letter-spacing:.06em;margin:8px 0;color:#f1e4c9;text-shadow:0 3px 24px #000} .hero-copy p{margin:0;color:#d1c6b4;font-size:17px;max-width:590px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px;align-items:start}
+.maincol{min-width:0}.sidebar{display:grid;gap:12px;position:sticky;top:14px}
+.panel{background:linear-gradient(145deg,#151d29f2,#101620f2);border:1px solid var(--line);border-radius:6px;box-shadow:0 12px 38px #0005}
+.status{padding:14px}.status-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font:600 10px Inter,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stat{padding:9px 8px;background:#ffffff06;border:1px solid #ffffff0b;border-radius:4px;text-align:center}.stat span{display:block;color:var(--muted);font:10px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em}.stat b{display:block;font:600 19px Cinzel,serif;color:var(--gold2);margin-top:3px}.meter{height:4px;background:#ffffff12;margin-top:7px;border-radius:5px;overflow:hidden}.meter i{display:block;height:100%;background:var(--gold);transition:width .5s}
+.traits{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:10px}.trait{font:11px Inter,sans-serif;color:var(--muted);display:flex;justify-content:space-between;padding:5px 7px;background:#ffffff05}
+.story{overflow:hidden}.scene-image{height:235px;position:relative;background:#151a24;background-size:cover;background-position:center;overflow:hidden}
+.scene-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#111722 0%,transparent 62%),linear-gradient(90deg,#090b1266,transparent 55%)}
+.scene-image .chapter{position:absolute;z-index:1;left:22px;bottom:17px;font:600 10px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);text-shadow:0 2px 8px #000}
+.scene-image .weather{position:absolute;z-index:1;right:18px;top:15px;font:10px Inter,sans-serif;letter-spacing:.12em;color:#e8e0d0aa;text-transform:uppercase}
+.scene-body{padding:23px 26px 25px}.scene-title{font-size:clamp(19px,2.7vw,27px);color:var(--gold2);margin:0 0 12px}.scene-text p{margin:0 0 14px;white-space:pre-line}.scene-text p:first-child:first-letter{font-family:Cinzel,serif;font-size:1.55em;color:var(--gold);float:left;line-height:1;padding:4px 6px 0 0}
+.dialogue{border-left:2px solid var(--gold);padding:9px 14px;margin:17px 0;background:#d5ad680c;color:#e9d7b5;font-style:italic}
+.scene-note{font:11px Inter,sans-serif;color:var(--teal);padding:9px 11px;border:1px solid #76a99b33;background:#76a99b0b;margin:12px 0}
+.choices{padding:14px;margin-top:12px}.choices h3{font-size:13px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+.choice{width:100%;text-align:left;display:flex;gap:12px;align-items:flex-start;padding:13px 14px;margin:8px 0;background:#ffffff05;border:1px solid #ffffff17;border-radius:4px;transition:transform .2s,border-color .2s,background .2s}
+.choice:hover:not(:disabled){transform:translateX(4px);border-color:#d5ad68a8;background:#d5ad6810}.choice:disabled{opacity:.42;cursor:not-allowed}
+.choice .num{font:600 11px Cinzel,serif;color:var(--gold);border:1px solid #d5ad6855;border-radius:50%;width:24px;height:24px;flex:0 0 24px;display:grid;place-items:center;margin-top:1px}
+.choice strong{font:500 15px Cinzel,serif;color:#eee3d0;display:block}.choice small{display:block;font:11px Inter,sans-serif;color:var(--muted);margin-top:4px;line-height:1.45}
+.choice .lock{color:#c77b72}
+.sidepanel{padding:13px 14px}.sidepanel h3{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin:0 0 9px}.sidepanel p{font-size:14px;color:var(--muted);margin:5px 0}.sidepanel .empty{font-style:italic;opacity:.7}
+.tag{display:inline-block;padding:3px 7px;margin:2px;border:1px solid #ffffff18;color:#c8bda9;font:10px Inter,sans-serif;border-radius:3px}
+.relationship{margin:8px 0}.rel-head{display:flex;justify-content:space-between;font:11px Inter,sans-serif;color:var(--muted)}.relbar{height:3px;background:#ffffff14;margin-top:4px}.relbar i{display:block;height:100%;background:var(--teal)}
+.log-entry{font-size:13px!important;border-bottom:1px solid #ffffff0c;padding:5px 0}.log-entry:last-child{border:0}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.minor{background:transparent;border:1px solid #ffffff24;color:var(--muted);font:10px Inter,sans-serif;padding:7px 9px;border-radius:3px}.minor:hover{border-color:var(--gold);color:var(--gold)}
+.overlay{position:fixed;inset:0;z-index:10;background:#05070bdc;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px)}.overlay.show{display:flex}.modal{width:min(650px,100%);max-height:85vh;overflow:auto;background:#111722;border:1px solid #d5ad6855;box-shadow:var(--shadow);padding:24px;border-radius:6px}.modal h2{color:var(--gold2);font-size:22px;margin:0 0 10px}.modal p{color:#c8bead}.modal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.origin{padding:13px;border:1px solid #ffffff20;background:#ffffff06;text-align:left}.origin:hover{border-color:var(--gold)}.origin b{font:14px Cinzel,serif;color:var(--gold2);display:block}.origin small{font:11px Inter,sans-serif;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#17251f;border:1px solid #76a99b77;color:#d8eee5;padding:10px 15px;font:12px Inter,sans-serif;z-index:20;transition:.3s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.end-screen{text-align:center;padding:20px 0}.end-screen h2{font-size:clamp(23px,4vw,34px);color:var(--gold2)}.end-screen .seal{font-size:40px;color:var(--gold)}.end-screen p{max-width:590px;margin:12px auto}
+footer{text-align:center;color:#777365;font:10px Inter,sans-serif;letter-spacing:.13em;margin:28px 0 0}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.status{grid-column:1/-1}.scene-image{height:205px}}
+@media(max-width:540px){.shell{padding:12px 11px 45px}.topbar{align-items:flex-start}.brand strong{font-size:11px}.toolbar{justify-content:flex-end}.tool{padding:6px 8px;font-size:10px}.hero{margin-top:14px;min-height:180px}.hero-copy{padding:22px 18px}.hero-copy p{font-size:15px}.scene-image{height:170px}.scene-body{padding:19px 17px}.sidebar{grid-template-columns:1fr 1fr}.sidepanel{padding:11px}.sidepanel p{font-size:13px}.modal-grid{grid-template-columns:1fr}.stats{gap:5px}.stat{padding:7px 3px}.stat b{font-size:17px}}
+
+#cine{position:fixed;inset:0;z-index:30;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity 1.4s}
+#cine.end{opacity:0;pointer-events:none}
+.cbg{position:absolute;inset:-6%;background-size:cover;background-position:center;opacity:0;filter:brightness(.38) saturate(.7) sepia(.3);transition:opacity 3s}
+.go .cbg.a,.cbg.on{opacity:1;animation:kb 28s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.14) translateX(-2%)}}
+.mist{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 80%,#9aa7b53a,transparent 60%),radial-gradient(ellipse at 75% 70%,#9aa7b526,transparent 55%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(6%) scale(1.1);opacity:.55}}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,#000 100%)}
+.bar{position:absolute;left:0;right:0;height:0;background:#000;transition:height 2.2s;z-index:3}.bar.t{top:0}.bar.b{bottom:0}.go .bar{height:11vh}
+.ember{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#f0b060;box-shadow:0 0 8px #f09040;opacity:0;animation:rise linear infinite}
+@keyframes rise{10%{opacity:.9}100%{transform:translate(var(--dx),-105vh);opacity:0}}
+#gate,.cstage{position:relative;z-index:4;text-align:center;padding:24px;max-width:780px}
+#gate h1{margin:10px 0 22px}.langs{display:flex;gap:10px;justify-content:center;margin-bottom:18px}
+.langs button,#begin{background:transparent;border:1px solid #d5ad6877;color:var(--gold2);font:600 12px Cinzel,serif;letter-spacing:.18em;padding:10px 18px;border-radius:3px;transition:.25s}
+.langs button.on,.langs button:hover,#begin:hover{background:#d5ad6822;border-color:var(--gold2)}
+#begin{display:block;margin:0 auto 14px;padding:14px 30px;font-size:14px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 26px #d5ad6844}}
+#gate small{font:11px Inter,sans-serif;color:var(--muted);letter-spacing:.12em}
+.go #gate{display:none}.cstage{display:none}.go .cstage{display:block}
+.line{font:500 clamp(20px,3.6vw,34px)/1.55 Cinzel,serif;color:#f1e4c9;letter-spacing:.06em;opacity:0;filter:blur(8px);transition:opacity 1.3s,filter 1.3s,letter-spacing 5s;text-shadow:0 2px 20px #000}
+.line.in{opacity:1;filter:blur(0);letter-spacing:.1em}
+#ctitle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity 2s;pointer-events:none}
+#ctitle.show{opacity:1}#ctitle h1{font-size:clamp(26px,6vw,56px);letter-spacing:.2em;color:var(--gold2);margin:0;animation:spread 6s ease-out forwards}
+@keyframes spread{from{letter-spacing:.08em}to{letter-spacing:.24em}}
+#skip{position:absolute;right:18px;bottom:calc(11vh + 14px);z-index:6;display:none;background:transparent;border:1px solid #ffffff2a;color:#ffffffaa;font:11px Inter,sans-serif;padding:7px 12px;border-radius:3px;letter-spacing:.12em}
+.go #skip{display:block}#langBtn{letter-spacing:.1em}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="ambient"></div>
+<div class="shell">
+<header class="topbar">
+ <div class="brand"><div class="sigil">✦</div><div><strong>THE GILDED LIES OF ACRE</strong><small>Crónicas de una ciudad condenada</small></div></div>
+ <div class="toolbar"><button class="tool" id="saveBtn">⌑ Guardar</button><button class="tool" id="loadBtn">↶ Cargar</button><button class="tool" id="journalBtn">☷ Crónica</button><button class="tool" id="langBtn">🌐 EN</button><button class="tool" id="soundBtn">♫ Sonido: off</button></div>
+</header>
+<section class="hero"><div class="hero-art" id="heroArt"></div><div class="hero-copy"><div class="eyebrow">Acre · Tierra Santa · 1191</div><h1>La ciudad tiene hambre.<br>Los santos también mienten.</h1><p>Una aventura narrativa de intriga, supervivencia y decisiones imposibles. En Acre, la verdad es una moneda más peligrosa que el oro.</p></div></section>
+<div class="layout">
+ <main class="maincol">
+  <section class="panel story"><div class="scene-image" id="sceneImage"><span class="weather" id="weather">Noche · Viento del mar</span><span class="chapter" id="chapter">Prólogo</span></div><div class="scene-body"><h2 class="scene-title" id="sceneTitle">El peso de una mentira</h2><div class="scene-text" id="sceneText"></div><div id="sceneNote"></div></div></section>
+  <section class="panel choices"><h3 id="choiceHeading">¿Qué harás?</h3><div id="choices"></div></section>
+ </main>
+ <aside class="sidebar">
+  <section class="panel status"><div class="status-head"><span>Estado de Quill</span><span id="dayLabel">Noche I</span></div><div class="stats">
+   <div class="stat"><span>Salud</span><b id="health">10/10</b><div class="meter"><i id="healthBar"></i></div></div>
+   <div class="stat"><span>Monedas</span><b id="coins">12</b></div>
+   <div class="stat"><span>Sospecha</span><b id="heat">0/10</b><div class="meter"><i id="heatBar"></i></div></div>
+  </div><div class="traits" id="traits"></div></section>
+  <section class="panel sidepanel"><h3>Vínculos</h3><div id="relations"></div></section>
+  <section class="panel sidepanel"><h3>Inventario</h3><div id="inventory"><p class="empty">Tus bolsillos todavía están vacíos.</p></div></section>
+  <section class="panel sidepanel"><h3>Brújula moral</h3><div id="morality"></div><p id="moralityText">Tus actos aún no han dejado una marca clara.</p></section>
+  <section class="panel sidepanel"><h3>Rumores y memoria</h3><div id="rumors"><p class="empty">La ciudad todavía no habla de ti.</p></div></section>
+ </aside>
+</div>
+<footer>UNA HISTORIA SOBRE EL PRECIO DE SOBREVIVIR · TUS DECISIONES CAMBIAN ACRE</footer>
+</div>
+<div class="overlay" id="intro"><div class="modal"><div class="eyebrow">Antes de que caiga la primera estrella</div><h2>¿Qué clase de mentira te mantiene vivo?</h2><p>Quill no es un héroe. Tampoco es un monstruo. Es alguien que aprendió a sobrevivir en una ciudad donde cada bando llama virtud a su propia crueldad. Elige tu pasado: definirá tus talentos, tus deudas y la clase de persona que puedes llegar a ser.</p><div class="modal-grid">
+<button class="origin" data-origin="tongue"><b>La Lengua de Plata</b><small>Persuasión +2 · Astucia +1<br>Sabes leer lo que la gente necesita oír.</small></button>
+<button class="origin" data-origin="shadow"><b>La Sombra</b><small>Astucia +2 · Temple +1<br>Las cerraduras hablan más que las personas.</small></button>
+<button class="origin" data-origin="blade"><b>La Hoja Contratada</b><small>Acero +2 · Temple +1<br>Has sobrevivido a guerras que no eran tuyas.</small></button>
+</div></div></div>
+<div class="overlay" id="journal"><div class="modal"><button class="minor" style="float:right" id="closeJournal">Cerrar ✕</button><h2>Crónica de Quill</h2><div id="journalContent"></div></div></div>
+<div id="cine"><div class="cbg a" id="bgA"></div><div class="cbg" id="bgB"></div><div class="mist"></div><div class="vig"></div><div class="bar t"></div><div class="bar b"></div><div id="embers"></div>
+<div id="gate"><div class="eyebrow" id="gEye"></div><h1>THE GILDED LIES OF ACRE</h1><div class="langs"><button data-l="es">ESPAÑOL</button><button data-l="en">ENGLISH</button></div><button id="begin"></button><small id="gHint"></small></div>
+<div class="cstage"><div class="line" id="cineLine"></div></div><div id="ctitle"><div class="eyebrow" id="cEye"></div><h1>THE GILDED LIES OF ACRE</h1></div><button id="skip"></button></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const IMG={
+ city:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1500&q=85",
+ tavern:"https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1400&q=85",
+ palace:"https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1400&q=85",
+ alley:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=85",
+ docks:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1400&q=85",
+ crypt:"https://images.unsplash.com/photo-1518709594023-6eab9bab7b23?auto=format&fit=crop&w=1400&q=85",
+ desert:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1400&q=85"
+};
+const state={scene:"prologue",day:1,hp:10,coins:12,heat:0,stats:{wit:1,charm:1,steel:1,nerve:1},origin:null,items:[],flags:{},relations:{grix:0,yasmin:0,anselm:0,orsolya:0},morality:{mercy:0,ambition:0,truth:0},journal:[],rumors:[],rolls:0};
+let lang="es";try{lang=localStorage.getItem("acre_lang")||"es"}catch(e){}
+const _tn={wit:"Astucia",charm:"Persuasión",steel:"Acero",nerve:"Temple"};
+const itemNames={map:"Plano de servicio del palacio",invite:"Invitación falsificada",seal:"Sello de Roque",herb:"Ungüento de boticario",dagger:"Daga de hoja corta",lantern:"La Linterna Verde",fake:"Linterna falsa",letter:"Carta de Anselm",key:"Llave de la cripta",coinpurse:"Bolsa de monedas"};
+const _in={map:"Palace service plan",invite:"Forged invitation",seal:"Roque's Seal",herb:"Apothecary's salve",dagger:"Short-bladed dagger",lantern:"The Green Lantern",fake:"Fake lantern",letter:"Anselm's letter",key:"Crypt key",coinpurse:"Coin purse"};
+const _tne={wit:"Wit",charm:"Charm",steel:"Steel",nerve:"Nerve"};
+const traitNames=new Proxy(_tn,{get:(o,k)=>lang==="en"&&_tne[k]||o[k]});
+const _itm=itemNames;
+const itemNamesP=new Proxy(_itm,{get:(o,k)=>lang==="en"&&_in[k]||o[k]});
+const D={es:{n1:"Noche I",n2:"Noche II",dawn:"Alba",emptyInv:"Tus bolsillos todavía están vacíos.",emptyRum:"La ciudad todavía no habla de ti.",m1:"La compasión empieza a pesar más que la supervivencia.",m2:"El poder te resulta cada vez más fácil de justificar.",m3:"Todavía no has decidido qué vale más: la verdad, la piedad o tu propia vida.",ask:"¿Qué harás?",endH:"El final de esta crónica",endT:"La crónica no termina aquí",endP:(r,a,b,c)=>`Tu recorrido: ${r} pruebas de destino. Compasión ${a} · Ambición ${b} · Verdad ${c}.`,again:"Comenzar otra vida",againD:"Prueba otro origen y descubre una historia distinta.",test:"Prueba",vs:"contra",adv:"ventaja",ok:"Éxito",ko:"Fracaso",saved:"Partida guardada en este dispositivo.",noSave:"No se pudo guardar en este navegador.",none:"No hay una partida guardada.",rec:"Partida recuperada.",bad:"La partida guardada no se pudo leer.",day:"Día",noJ:"Aún no hay recuerdos escritos.",snd:"Sonido",gate:"Comenzar",hint:"🎧 Mejor con sonido · Se necesita internet para las imágenes",eye:"Una historia interactiva",skip:"Saltar ›"},
+en:{n1:"Night I",n2:"Night II",dawn:"Dawn",emptyInv:"Your pockets are still empty.",emptyRum:"The city does not talk about you yet.",m1:"Compassion is beginning to weigh more than survival.",m2:"Power is becoming easier and easier to justify.",m3:"You haven't decided yet what matters more: truth, mercy or your own life.",ask:"What will you do?",endH:"The end of this chronicle",endT:"The chronicle does not end here",endP:(r,a,b,c)=>`Your journey: ${r} rolls of fate. Mercy ${a} · Ambition ${b} · Truth ${c}.`,again:"Begin another life",againD:"Try another origin and discover a different story.",test:"Test",vs:"vs",adv:"edge",ok:"Success",ko:"Failure",saved:"Game saved on this device.",noSave:"Could not save in this browser.",none:"There is no saved game.",rec:"Game restored.",bad:"The saved game could not be read.",day:"Day",noJ:"No memories written yet.",snd:"Sound",gate:"Begin",hint:"🎧 Best with sound · Internet needed for images",eye:"An interactive tale",skip:"Skip ›"}};
+const d=k=>D[lang][k];
+const scenes={
+prologue:{chapter:"Prólogo · La mentira que vistes",place:"city",weather:"Anochecer · Cielo enfermo",title:"El peso de una mentira",text:[
+"Acre, 1191. La ciudad ha cambiado de manos tantas veces que sus habitantes ya no preguntan quién gobierna: preguntan cuánto durará. Los cruzados celebran la conquista entre iglesias improvisadas y almacenes saqueados. Fuera de las murallas, los supervivientes entierran a sus muertos sin distinguir estandartes.",
+"Hace dos meses cayó una estrella en las colinas. Desde entonces, ciertos nobles regalan oro con una generosidad que no se parece a la virtud. Los animales nacen ciegos cerca del cráter. En las noches despejadas, las campanas suenan solas.",
+"Te llaman Quill. Falsificador, ladrón, intérprete ocasional de milagros. Has descubierto que una mentira bien contada puede abrir más puertas que un ejército. Pero esta noche alguien ha preguntado por ti. Y esa persona paga demasiado bien."
+],choices:[
+{label:"Buscar a Grix en la taberna del Hurón Ahogado",desc:"Un viejo cómplice. Nunca sabes si te está ayudando o vendiendo.",to:"tavern",set:{metGrix:true},rel:{grix:1}},
+{label:"Ir directamente al baño de Orsolya Vane",desc:"La mujer que controla los callejones no suele repetir una invitación.",to:"bathhouse",set:{boldStart:true},mor:{ambition:1}}
+]},
+tavern:{chapter:"Capítulo I · El Hurón Ahogado",place:"tavern",weather:"Noche · Humo y lluvia",title:"El hombre de las nueve lunas",text:[
+"El Hurón Ahogado huele a grasa rancia, lana mojada y secretos vendidos por una jarra. En una mesa del fondo, Grix —un mercader de origen incierto y sombrero que parece una olla— despluma a tres marineros con un juego de cubiletes.",
+"Cuando te ve, su sonrisa enseña demasiados dientes. «¡Quill! Justo hablábamos de ti. Bueno, hablábamos de cuánto tardarías en aparecer antes de que yo vendiera tu nombre por segunda vez».",
+"Grix te cuenta que el Preceptor Roque guarda una reliquia llegada del cielo: una linterna de metal verde que susurra cuando nadie la mira. Madam Orsolya ofrece doscientas coronas por ella. Grix quiere una parte. También quiere que no preguntes por qué tiembla."
+],choices:[
+{label:"Descubrir el truco de los cubiletes y ganarte su respeto",desc:"Prueba de Astucia · d6 + Astucia contra 7. Si fallas, perderás monedas.",check:["wit",7],success:{rel:{grix:2},coins:5,log:"Grix te considera un socio, no solo un cliente."},failure:{coins:-3,heat:1,log:"Los marineros te reconocen como cómplice. Tu nombre empieza a circular."},to:"job"},
+{label:"Aliarte con él sin hacer preguntas",desc:"No necesitas saber cómo gana dinero alguien para compartirlo.",success:{rel:{grix:1},coins:2},to:"job"},
+{label:"Rechazar el juego y preguntarle por la Linterna",desc:"La codicia puede esperar. La información, no.",success:{mor:{truth:1},flags:{askedLantern:true}},to:"job"}
+]},
+bathhouse:{chapter:"Capítulo I · La mano de terciopelo",place:"alley",weather:"Noche · Vapor entre callejones",title:"Madam Orsolya no hace favores",text:[
+"El baño de Orsolya está construido sobre una cisterna romana. El vapor oculta las grietas del mármol y el perfume intenta ocultar algo peor: miedo. Seis guardias custodian una puerta sin cerradura.",
+"Orsolya Vane te recibe vestida de negro, con anillos en cada dedo. No levanta la voz. No lo necesita. «El Preceptor Roque guarda algo que no le pertenece. Quiero que lo saques de su palacio antes de la Fiesta de San Elmo. Doscientas coronas. La mitad si no haces preguntas».",
+"En el reflejo del agua, por un instante, su rostro parece tener una segunda sombra. Cuando parpadeas, ha desaparecido."
+],choices:[
+{label:"Aceptar el encargo, pero exigir un adelanto",desc:"Persuasión contra 7. Un adelanto compra libertad… y deja una deuda.",check:["charm",7],success:{coins:12,rel:{orsolya:1},log:"Orsolya paga por adelantado. Ahora espera resultados."},failure:{heat:1,rel:{orsolya:-1},log:"No le gusta que negocien sus condiciones."},to:"preparation"},
+{label:"Aceptar sin negociar",desc:"Una deuda con Orsolya siempre tiene intereses.",success:{rel:{orsolya:1},mor:{ambition:1}},to:"preparation"},
+{label:"Preguntarle qué es realmente la Linterna",desc:"La respuesta puede ser más peligrosa que el trabajo.",check:["nerve",6],success:{flags:{knowsBeacon:true},mor:{truth:1},log:"«No es una reliquia. Es una llamada», admite."},failure:{heat:1},to:"preparation"}
+]},
+job:{chapter:"Capítulo I · La mano de terciopelo",place:"tavern",weather:"Noche · La lluvia arrecia",title:"Un encargo demasiado limpio",text:[
+"Dos hombres con guantes de terciopelo se sientan a ambos lados de ti. Su ama, Madam Orsolya Vane, dirige el submundo de Acre desde un baño público. Tiene un trabajo: robar la Linterna Verde del palacio del Preceptor Roque.",
+"«Doscientas coronas», dice uno. «Y una ciudad que seguirá en pie si nadie comete una estupidez». El otro no sonríe. En la calle, una niña recoge pan del barro mientras los soldados brindan por la victoria.",
+"Por primera vez, el encargo te parece menos una oportunidad que una puerta abierta sobre un pozo."
+],choices:[
+{label:"Aceptar el trabajo",desc:"La supervivencia tiene un precio. Hoy puedes pagarlo.",to:"preparation",mor:{ambition:1}},
+{label:"Exigir saber quién más busca la Linterna",desc:"No quieres ser el último en enterarse de la trampa.",check:["wit",6],success:{flags:{knowsHunters:true},log:"Un grupo de mercaderes extranjeros también ha pagado por información."},failure:{heat:1},to:"preparation"},
+{label:"Rechazar el encargo y marcharte",desc:"A veces la única forma de ganar es no jugar.",to:"refusal",mor:{truth:1,mercy:1}}
+]},
+refusal:{chapter:"Interludio · El precio de decir no",place:"city",weather:"Madrugada · Lluvia fría",title:"Una ciudad no permite la neutralidad",text:[
+"Orsolya no te persigue. Eso sería demasiado sencillo. En cambio, al amanecer encuentras tu puerta abierta y una bolsa de monedas sobre la mesa. Junto a ella, una lista de nombres: personas que te han ayudado, personas que te deben algo, personas que podrían desaparecer.",
+"El último nombre es el de Grix. Debajo, una frase: «La ciudad siempre cobra».",
+"Puedes abandonar Acre, pero los caminos están llenos de soldados y refugiados. O puedes seguir el rastro de la Linterna sin deberle nada a Orsolya."
+],choices:[
+{label:"Buscar a Grix y advertirle",desc:"Una amistad improbable también es una responsabilidad.",to:"preparation",rel:{grix:2},mor:{mercy:1}},
+{label:"Investigar por tu cuenta el origen de la Linterna",desc:"Si la ciudad va a arder, al menos sabrás por qué.",to:"preparation",flags:{independent:true},mor:{truth:1}}
+]},
+preparation:{chapter:"Capítulo II · Tres noches para la fiesta",place:"city",weather:"Noche II · Viento del este",title:"La preparación es otra forma de guerra",text:[
+"Tienes tres noches antes de la Fiesta de San Elmo. El palacio está lleno de soldados, clérigos y comerciantes que han aprendido a llamar diezmo a cualquier robo. La Linterna descansa bajo una cúpula de vidrio en el salón del banquete.",
+"No puedes prepararlo todo. Cada favor deja una huella; cada puerta que abres hace que otra persona sepa que estás dentro. Elige con cuidado qué clase de ventaja quieres llevar contigo."
+],choices:[
+{label:"Comprar el plano de servicio a un mayordomo (6 monedas)",desc:"Rutas de cocina, turnos de guardia y una escalera olvidada.",show:s=>!s.items.includes("map"),need:s=>s.coins>=6,locked:"Necesitas 6 monedas.",effect:{coins:-6,heat:1,items:["map"]},to:"preparation"},
+{label:"Pedir a Grix una invitación falsificada",desc:"Prueba de Astucia contra 7. Si Grix confía en ti, obtienes ventaja.",show:s=>!s.items.includes("invite"),check:["wit",7,"grix"],success:{items:["invite"],rel:{grix:1}},failure:{heat:2},to:"preparation"},
+{label:"Visitar a Brother Anselm, secretario de Roque",desc:"Persuasión contra 7. Puedes descubrir la debilidad del Preceptor.",show:s=>!s.flags.spokeAnselm,check:["charm",7],success:{items:["letter"],rel:{anselm:2},flags:{roqueVanity:true},log:"Anselm revela que Roque teme parecer un hombre sin fe."},failure:{heat:1,rel:{anselm:-1}},to:"preparation"},
+{label:"Comprar ungüento y vendar tus heridas (3 monedas)",desc:"Recuperas 3 puntos de salud.",show:s=>s.hp<10,need:s=>s.coins>=3,locked:"Necesitas 3 monedas.",effect:{coins:-3,hp:3},to:"preparation"},
+{label:"Robar una llave a un guardia dormido",desc:"Prueba de Astucia contra 8. Si fallas, la guardia se alerta.",show:s=>!s.items.includes("key"),check:["wit",8],success:{items:["key"]},failure:{heat:2},to:"preparation"},
+{label:"Entrar al palacio",desc:"No puedes seguir aplazando la decisión.",need:s=>s.items.includes("map")||s.items.includes("invite")||s.flags.roqueVanity,locked:"Consigue al menos una ventaja: plano, invitación o información.",to:"palaceGate"}
+]},
+palaceGate:{chapter:"Capítulo III · La fiesta de San Elmo",place:"palace",weather:"Medianoche · Antorchas y niebla",title:"La puerta de los justos",text:[
+"El palacio de Roque brilla como una promesa hecha por alguien que no piensa cumplirla. Los guardias inspeccionan a los invitados. En el patio, un sacerdote bendice una fila de carros llenos de grano mientras los mendigos observan desde fuera de la verja.",
+"Un muchacho de cocina te reconoce. No por tu cara: por tus botas. Las mismas que llevaba el hombre que vendió el plano al mayordomo. Aún puedes retroceder. Él también puede gritar."
+],choices:[
+{label:"Presentar la invitación como el conde Ambrosio de Tiro",desc:"Requiere invitación falsificada. Una entrada elegante, una salida incierta.",need:s=>s.items.includes("invite"),locked:"Necesitas la invitación falsificada.",effect:{heat:1},to:"banquet"},
+{label:"Entrar por las cocinas siguiendo el plano",desc:"Astucia contra 6. Evitas a los guardias, pero no a los trabajadores.",need:s=>s.items.includes("map"),locked:"Necesitas el plano.",check:["wit",6],success:{flags:{kitchenRoute:true}},failure:{heat:2,log:"Un cocinero te reconoce. La gente de abajo también tiene memoria."},to:"banquet"},
+{label:"Usar la llave y cruzar la galería de servicio",desc:"La llave abre una puerta lateral, no la conciencia de quien la vigila.",need:s=>s.items.includes("key"),locked:"Necesitas una llave.",effect:{heat:1},to:"banquet"},
+{label:"Afirmar que eres enviado del Patriarca",desc:"Temple contra 8. Una mentira enorme puede ser más convincente que una pequeña.",check:["nerve",8],success:{mor:{ambition:1},flags:{boldEntry:true}},failure:{hp:-1,heat:2},to:"banquet"}
+]},
+banquet:{chapter:"Capítulo III · La Linterna Verde",place:"palace",weather:"Medianoche · Música distante",title:"El milagro bajo el cristal",text:[
+"El salón del banquete es una exhibición de riqueza levantada sobre el hambre ajena. Candelabros, tapices, copas de plata. Bajo una cúpula de vidrio descansa la Linterna: metal oscuro, filigranas imposibles y una luz verde que late con paciencia.",
+"El Preceptor Roque está junto a ella. Es un hombre ancho, de barba cuidada y voz suave. Habla de providencia mientras un sirviente recoge del suelo un trozo de pan que nadie ha querido.",
+"Grix aparece bajo la mesa, si es que está contigo. «No la toques con la mano desnuda», susurra. «He visto lo que sueña»."
+],choices:[
+{label:"Adular a Roque hasta que te permita sostener la Linterna",desc:"Persuasión contra 7. Ventaja si conoces su vanidad.",check:["charm",7,"roqueVanity"],success:{items:["lantern"],flags:{roqueTrust:true},mor:{ambition:1}},failure:{heat:2},to:"revelation"},
+{label:"Provocar un apagón y cambiarla por una falsificación",desc:"Astucia contra 8. Requiere a Grix y la invitación o el plano.",need:s=>s.flags.metGrix&&(s.items.includes("invite")||s.items.includes("map")),locked:"Necesitas a Grix y una ruta de acceso preparada.",check:["wit",8,"grix"],success:{items:["lantern","fake"],flags:{swapDone:true}},failure:{heat:2},to:"revelation"},
+{label:"Forzar la cerradura de la cúpula durante el baile",desc:"Temple contra 8. Una mano firme, una sala llena de ojos.",check:["nerve",8],success:{items:["lantern"],mor:{ambition:1}},failure:{heat:2,hp:-1},to:"revelation"},
+{label:"Hablar con Anselm sobre los carros de grano",desc:"Si tienes su carta, puedes confrontar a Roque con una verdad incómoda.",need:s=>s.items.includes("letter"),locked:"Necesitas la carta de Anselm.",effect:{flags:{confrontedRoque:true},mor:{truth:1}},to:"roqueChoice"}
+]},
+roqueChoice:{chapter:"Interludio · El hombre detrás del oro",place:"palace",weather:"Medianoche · Las máscaras caen",title:"Una verdad que no absuelve",text:[
+"Roque no niega nada. Los carros de grano fueron desviados a los almacenes de la Orden. «Una ciudad hambrienta es una ciudad obediente», dice. «Y una ciudad obediente puede sobrevivir».",
+"Te mira con cansancio, no con vergüenza. Su fe es real. Eso lo vuelve más peligroso: no cree estar haciendo el mal. Cree que el mundo le ha concedido el derecho de decidir quién merece comer.",
+"Detrás de él, la Linterna palpita. Una voz, muy lejos, pronuncia tu nombre."
+],choices:[
+{label:"Exigir que abra los almacenes y entregue el grano",desc:"Temple contra 7. No es una negociación: es una acusación.",check:["nerve",7],success:{mor:{mercy:2,truth:1},flags:{grainPromise:true},rel:{anselm:1}},failure:{heat:2},to:"revelation"},
+{label:"Ofrecer guardar su secreto a cambio de la Linterna",desc:"Persuasión contra 7. Una injusticia puede convertirse en moneda.",check:["charm",7],success:{items:["lantern"],mor:{ambition:1},flags:{roqueDeal:true}},failure:{heat:1},to:"revelation"},
+{label:"Decirle que su dios no necesita un carcelero",desc:"Una verdad no siempre es una herramienta útil.",success:{mor:{truth:2},rel:{anselm:1}},to:"revelation"}
+]},
+revelation:{chapter:"Capítulo IV · La luz que miente",place:"alley",weather:"Antes del alba · Lluvia verde",title:"No era una reliquia",text:[
+"Escapas a un callejón con la Linterna envuelta contra el pecho. La luz ha cambiado: ya no es verde, sino del color de una herida vieja. Las estrellas parecen inclinarse sobre los tejados.",
+"Una mujer de velo azul cae desde un balcón con el arco tensado. Yasmin, exploradora del Pozo de las Palmeras, contrabandista por necesidad. «Quill. Dime que no has traído eso a la ciudad».",
+"Te explica que la Linterna es un faro. Algo escucha desde el otro lado del cielo. Los llamados Huecos no conquistan ciudades: las convencen de abrirles la puerta. Orsolya ha vendido la señal a cambio de una promesa: que Acre será perdonada."
+],choices:[
+{label:"Confiar en Yasmin y contarle todo",desc:"La confianza es un riesgo. También puede ser una forma de resistencia.",success:{rel:{yasmin:2},flags:{yasminKnows:true},mor:{truth:1}},to:"refuge"},
+{label:"Ocultarle la verdad y pedirle una ruta al puerto",desc:"No tienes por qué compartir todas tus cartas.",success:{rel:{yasmin:-1},mor:{ambition:1}},to:"refuge"},
+{label:"Preguntarle quién le enseñó a reconocer la señal",desc:"Astucia contra 7. Hay una historia detrás de su miedo.",check:["wit",7],success:{flags:{yasminPast:true},rel:{yasmin:1},log:"Su hermano desapareció cerca del cráter. La Linterna lo llamó por su nombre."},failure:{rel:{yasmin:-1}},to:"refuge"}
+]},
+refuge:{chapter:"Capítulo IV · Los que no tienen estandarte",place:"crypt",weather:"Antes del alba · Bajo tierra",title:"El refugio de los olvidados",text:[
+"Yasmin te conduce a una cisterna abandonada donde se esconden familias que no aparecen en los registros de la ciudad. Hay cristianos, musulmanes, mercaderes, soldados desertores. Nadie pregunta por las banderas; preguntan si queda agua.",
+"Una anciana reconoce la Linterna. «Mi marido la oyó en sueños», dice. «Decía que podía devolvernos a los muertos. Mi hijo la siguió. Nunca volvió».",
+"Yasmin quiere destruirla. Grix —si ha venido— quiere venderla. Tú empiezas a sospechar que la decisión no es qué hacer con la Linterna, sino a quién estás dispuesto a sacrificar para hacerlo."
+],choices:[
+{label:"Dejar que Yasmin organice la evacuación",desc:"Confías en ella. La gente tendrá una oportunidad, pero perderás tiempo.",success:{rel:{yasmin:2},mor:{mercy:2},flags:{evacuation:true},heat:1},to:"docks"},
+{label:"Pedir a Grix que consiga un barco y una identidad nueva",desc:"Astucia contra 7. Si te aprecia, te ayudará sin cobrarlo todo.",check:["wit",7,"grix"],success:{rel:{grix:1},flags:{boat:true},coins:-2},failure:{heat:1,coins:-2},to:"docks"},
+{label:"Llevar la Linterna a un lugar apartado antes de que amanezca",desc:"Temple contra 7. Evitas que la señal alcance a los refugiados.",check:["nerve",7],success:{flags:{isolatedBeacon:true},mor:{truth:1}},failure:{hp:-2,heat:1},to:"docks"}
+]},
+docks:{chapter:"Capítulo V · La marea de los nombres",place:"docks",weather:"Alba · Mar sin pájaros",title:"La última oferta",text:[
+"El amanecer llega sin gaviotas. En los muelles, Orsolya espera con seis matones y una figura alta, gris, de extremidades demasiado largas. Los Huecos han aprendido a negociar. Orsolya ha aprendido a tener miedo.",
+"«Dame la Linterna», dice ella. «No tienes idea de lo que hay al otro lado. Me prometieron que Acre viviría».",
+"La criatura inclina la cabeza. En tu mente oyes miles de voces. Algunas suplican. Otras ofrecen. Una tiene la voz de alguien a quien perdiste hace mucho tiempo."
+],choices:[
+{label:"Entregar la Linterna a Orsolya y aceptar las doscientas coronas",desc:"Salvar tu pellejo es una decisión. Dejar que otros paguen el precio también.",to:"endingRich",effect:{coins:200},mor:{ambition:3}},
+{label:"Entregar la Linterna falsa y huir con la verdadera",desc:"Requiere la falsificación. El engaño puede comprar unos minutos.",need:s=>s.items.includes("fake"),locked:"No tienes una Linterna falsa.",to:"endingDouble",mor:{ambition:1}},
+{label:"Convencer a los Huecos de que Orsolya es la señal que buscan",desc:"Astucia contra 9. Ventaja por aliados; la mentira puede volverse contra ti.",check:["wit",9,["grix","yasmin"]],to:"endingCon",failureTo:"endingLost",mor:{ambition:2}},
+{label:"Romper la Linterna contra las piedras del muelle",desc:"Temple contra 8. Destruirla puede salvar Acre… o borrar algo que no comprendes.",check:["nerve",8],to:"endingSmash",failureTo:"endingLost",mor:{mercy:2,truth:1}},
+{label:"Pedir a Yasmin que dispare mientras tú sostienes la señal",desc:"Solo si confía en ti. Un sacrificio compartido no es lo mismo que una orden.",need:s=>s.relations.yasmin>=2,locked:"Yasmin no confiaría su vida a alguien que no conoce.",to:"endingSacrifice",mor:{mercy:3}}
+]},
+endingRich:{end:true,chapter:"Final · La bolsa llena",place:"city",weather:"Días después · Silencio",title:"El hombre que sobrevivió",text:["Las doscientas coronas pesan menos de lo que esperabas. Compras una casa lejos del puerto, una puerta gruesa y una cama donde nadie pueda sorprenderte.","Acre no tiene tanta suerte. La señal se abre paso por la ciudad como una enfermedad sin fiebre. En las noches tranquilas escuchas un clic detrás de las paredes. A veces te parece que alguien pronuncia tu nombre con la voz de tu madre.","Has sobrevivido. No es lo mismo que haber salido indemne."]},
+endingDouble:{end:true,chapter:"Final · El último truco",place:"alley",weather:"Amanecer · La ciudad despierta",title:"La mentira perfecta",text:["Orsolya recibe la falsificación con manos temblorosas. La copia canta como la verdadera durante cincuenta y tres segundos. Grix habría estado orgulloso de la precisión.","Los Huecos comprenden el engaño demasiado tarde. Escapas con la Linterna real, pero su luz ya ha marcado tu sombra. Puedes abandonar Acre. No puedes abandonar lo que te ha visto.","Por primera vez, tu mejor mentira no te hace sentir invencible."]},
+endingCon:{end:true,chapter:"Final · El precio de una historia",place:"docks",weather:"Amanecer · Cielo abierto",title:"El vendedor de estrellas",text:["Les cuentas a los Huecos que Orsolya es una diosa, que la Linterna es una trampa y que tú eres el único intermediario autorizado. Es la mentira más grande de tu carrera.","Te creen. O quizá solo les divierte el intento. Orsolya desaparece entre una lluvia de metal oscuro y tú recibes monedas hechas de una materia que no proyecta sombra.","Acre sigue en pie, por ahora. Pero has enseñado a algo antiguo que los humanos pueden ser comprados con una buena historia."]},
+endingSmash:{end:true,chapter:"Final · La luz se apaga",place:"docks",weather:"Amanecer · Viento limpio",title:"El santo anónimo",text:["La Linterna se rompe contra las piedras. Una lluvia de chispas verdes ilumina los muelles. La torre gris se pliega sobre sí misma y desaparece. Durante un instante, toda la ciudad escucha un silencio absoluto.","Orsolya se sienta en un barril. Yasmin llora sin hacer ruido. Grix mira los fragmentos y, por primera vez desde que lo conoces, no intenta venderlos.","Acre no sabrá quién la salvó. Tú tampoco estás seguro de haberlo hecho."]},
+endingSacrifice:{end:true,chapter:"Final · Dos nombres en la marea",place:"docks",weather:"Alba · Mar encendido",title:"La última guardia",text:["Yasmin dispara. Tú sostienes la Linterna hasta que la señal se concentra en tus manos. El impacto no duele como esperabas: duele como recordar todas las veces que elegiste no mirar.","La luz se apaga. Los Huecos se retiran. Yasmin sobrevive, pero tu nombre queda grabado en el metal fundido que la marea devuelve durante años.","En las tabernas cuentan que una ladrona y una exploradora salvaron Acre. En la versión de Grix, por supuesto, él también estaba allí."]},
+endingLost:{end:true,chapter:"Final · El cielo abre los ojos",place:"crypt",weather:"Sin hora · Sin estrellas",title:"La ciudad que dejó de soñar",text:["La mentira se deshace con un suspiro. La criatura te toca con una delicadeza casi humana. En tu cabeza aparecen recuerdos que no son tuyos: una ciudad bajo otro cielo, un mar sin agua, una madre que nunca existió.","Acre no arde. Es peor: continúa, pero algo ha aprendido a vivir dentro de sus habitantes. Los supervivientes dicen que la ciudad está en paz. Nadie vuelve a discutir.","Al menos, piensas, fue una mentira elegante."]},
+endingCaught:{end:true,chapter:"Final · El puño de la ciudad",place:"crypt",weather:"Días después · Piedra húmeda",title:"La lista de los culpables",text:["La guardia te encuentra antes de que el alba termine. El Preceptor lee tus delitos en voz alta. Tarda cuarenta minutos. Estás impresionado por su memoria y decepcionado por su falta de imaginación.","Desde la celda oyes que los almacenes han abierto. No sabes si fue por tu intervención o por una orden que llegó demasiado tarde. Anselm te visita una vez. No promete sacarte.","La ciudad sigue viva. Tú también. Por ahora, eso tendrá que bastar."]}
+};
+function log(t){state.journal.push({day:state.day,text:t});if(state.journal.length>40)state.journal.shift()}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2100)}
+function clamp(n,min,max){return Math.max(min,Math.min(max,n))}
+function change(o){if(!o)return;for(const k of ["hp","coins","heat"])if(o[k]){state[k]=clamp(state[k]+o[k],0,k==="coins"?999:k==="hp"?10:10);if(k==="hp"&&o[k]<0)log("Heridas: "+Math.abs(o[k])+" punto(s) de salud.");}
+if(o.items)o.items.forEach(i=>{if(!state.items.includes(i)){state.items.push(i);log("Objeto obtenido: "+(itemNamesP[i]||i));}});
+if(o.rel)for(const k in o.rel)state.relations[k]=clamp(state.relations[k]+o.rel[k],-3,5);
+if(o.mor)for(const k in o.mor)state.morality[k]=clamp(state.morality[k]+o.mor[k],-5,8);
+if(o.flags)Object.assign(state.flags,o.flags);if(o.log)log(o.log);if(o.coins<0)log("Gastaste "+Math.abs(o.coins)+" monedas.");}
+function roll(stat,difficulty,edge){const die=1+Math.floor(Math.random()*6);state.rolls++;let bonus=state.stats[stat]||0;if(edge){const keys=Array.isArray(edge)?edge:[edge];bonus+=keys.filter(k=>state.relations[k]>0||state.flags[k]).length*2;}const total=die+bonus;return{die,total,bonus,ok:total>=difficulty,stat,difficulty}}
+function renderStatus(){
+$("health").textContent=state.hp+"/10";$("healthBar").style.width=(state.hp*10)+"%";$("coins").textContent=state.coins;$("heat").textContent=state.heat+"/10";$("heatBar").style.width=(state.heat*10)+"%";$("heatBar").style.background=state.heat>=7?"var(--red)":"var(--gold)";
+$("dayLabel").textContent=state.day<=1?d("n1"):state.day===2?d("n2"):d("dawn");
+$("traits").innerHTML=Object.entries(state.stats).map(([k,v])=>`<div class="trait"><span>${traitNames[k]}</span><b>${v}</b></div>`).join("");
+$("relations").innerHTML=Object.entries({grix:"Grix",yasmin:"Yasmin",anselm:"Anselm",orsolya:"Orsolya"}).map(([k,n])=>`<div class="relationship"><div class="rel-head"><span>${n}</span><b>${state.relations[k]>0?"+":""}${state.relations[k]}</b></div><div class="relbar"><i style="width:${(state.relations[k]+3)/8*100}%"></i></div></div>`).join("");
+$("inventory").innerHTML=state.items.length?state.items.map(i=>`<span class="tag">${itemNamesP[i]||i}</span>`).join(""):'<p class="empty">'+d("emptyInv")+'</p>';
+const m=state.morality;const score=m.mercy+m.truth-m.ambition;$("morality").innerHTML=`<div class="meter"><i style="width:${clamp(50+score*7,5,95)}%;background:${score>=2?"var(--teal)":score<=-2?"var(--red)":"var(--gold)"}"></i></div>`;$("moralityText").textContent=score>=3?d("m1"):score<=-3?d("m2"):d("m3");
+$("rumors").innerHTML=state.rumors.length?state.rumors.slice(-4).map(x=>`<p class="log-entry">• ${x}</p>`).join(""):'<p class="empty">'+d("emptyRum")+'</p>';
+}
+function enter(id,note=""){if(id==="tavern")state.flags.metGrix=true;if(state.heat>=10&&!scenes[id].end)id="endingCaught";if(state.hp<=0&&!scenes[id].end)id="endingLost";state.scene=id;const sc=scenes[id];if(!sc.end)state.day=id==="preparation"?2:state.day; if(note)log(note);render();window.scrollTo({top:0,behavior:"smooth"});}
+function render(){
+const sc=V(state.scene);$("sceneImage").style.backgroundImage=`linear-gradient(0deg,#11172222,#11172222),url("${IMG[sc.place]||IMG.city}")`;$("chapter").textContent=sc.chapter;$("weather").textContent=sc.weather;$("sceneTitle").textContent=sc.title;
+$("sceneText").innerHTML=sc.text.map(p=>`<p>${p.replace(/«([^»]+)»/g,"<span class='dialogue'>«$1»</span>")}</p>`).join("");
+$("sceneNote").innerHTML=state.lastNote?`<div class="scene-note">${state.lastNote}</div>`:"";state.lastNote="";
+$("choiceHeading").textContent=sc.end?d("endH"):d("ask");
+const box=$("choices");box.innerHTML="";
+if(sc.end){box.innerHTML=`<div class="end-screen"><div class="seal">✦</div><h2>${d("endT")}</h2><p>${d("endP")(state.rolls,state.morality.mercy,state.morality.ambition,state.morality.truth)}</p><button class="choice" id="restart"><span class="num">↻</span><span><strong>${d("again")}</strong><small>${d("againD")}</small></span></button></div>`;$("restart").onclick=()=>location.reload();}
+else sc.choices.filter(c=>!c.show||c.show(state)).forEach((c,i)=>{
+const ok=!c.need||c.need(state);const b=document.createElement("button");b.className="choice";b.disabled=!ok;
+const small=c.desc+(c.check?` · ${d("test")}: ${traitNames[c.check[0]]} + d6 ${d("vs")} ${c.check[1]}`:"")+(c.locked&&!ok?` · ${c.locked}`:"");
+b.innerHTML=`<span class="num">${i+1}</span><span><strong>${c.label}</strong><small>${small}</small></span>`;b.onclick=()=>choose(c);box.appendChild(b);
+});
+renderStatus();
+}
+function choose(c){
+let result={};let success=true;let note="";
+if(c.check){const r=roll(c.check[0],c.check[1],c.check[2]);success=r.ok;note=`🎲 ${traitNames[r.stat]}: d6 (${r.die}) + ${state.stats[r.stat]}${r.bonus?` + ${d("adv")} ${r.bonus}`:""} = ${r.total} ${d("vs")} ${r.difficulty}. ${success?d("ok"):d("ko")}.`;}
+if(c.effect)result=c.effect;
+if(c.success&&success)merge(result,c.success);if(c.failure&&!success)merge(result,c.failure);
+if(c.rel)result.rel={...(result.rel||{}),...c.rel};if(c.mor)result.mor={...(result.mor||{}),...c.mor};if(c.set)result.flags={...(result.flags||{}),...c.set};if(c.flags)result.flags={...(result.flags||{}),...c.flags};
+change(result);
+if(note){state.lastNote=note;log(note);}
+if(c.to==="preparation")state.day=2;
+let dest=success?c.to:(c.failureTo||c.to);
+if(c.check&&!success&&c.failureTo)dest=c.failureTo;
+if(!dest)dest=c.to;
+enter(dest);
+}
+function merge(a,b){for(const k in b){if(["coins","hp","heat"].includes(k))a[k]=(a[k]||0)+b[k];else if(k==="items")a.items=[...(a.items||[]),...b.items];else if(k==="rel"||k==="mor"||k==="flags")a[k]={...(a[k]||{}),...b[k]};else a[k]=b[k];}}
+function start(origin){
+state.origin=origin;state.flags.metGrix=origin!=="blade";if(origin==="tongue"){state.stats={wit:2,charm:3,steel:1,nerve:1};state.coins=14;}if(origin==="shadow"){state.stats={wit:3,charm:1,steel:1,nerve:2};state.items.push("dagger");}if(origin==="blade"){state.stats={wit:1,charm:1,steel:3,nerve:2};state.hp=10;state.coins=10;}
+$("intro").classList.remove("show");log("Origen elegido: "+({tongue:"La Lengua de Plata",shadow:"La Sombra",blade:"La Hoja Contratada"}[origin]));enter("prologue");
+}
+function save(){try{localStorage.setItem("acre_save_v2",JSON.stringify(state));toast(d("saved"));}catch(e){toast(d("noSave"));}}
+function load(){try{const raw=localStorage.getItem("acre_save_v2");if(!raw){toast(d("none"));return;}const data=JSON.parse(raw);Object.assign(state,data);render();toast(d("rec"));}catch(e){toast(d("bad"));}}
+function openJournal(){const j=$("journalContent");j.innerHTML=state.journal.length?state.journal.slice().reverse().map(e=>`<p><b style="color:var(--gold)">${d("day")} ${e.day}</b> · ${e.text}</p>`).join(""):"<p>"+d("noJ")+"</p>";$("journal").classList.add("show");}
+document.querySelectorAll("[data-origin]").forEach(b=>b.addEventListener("click",()=>start(b.dataset.origin)));
+$("saveBtn").onclick=save;$("loadBtn").onclick=load;$("journalBtn").onclick=openJournal;$("closeJournal").onclick=()=>$("journal").classList.remove("show");$("journal").addEventListener("click",e=>{if(e.target===$("journal"))$("journal").classList.remove("show")});
+
+$("heroArt").style.backgroundImage=`url("${IMG.city}")`;
+
+const ENSC={prologue:{chapter:"Prologue · The Lie You Wear",weather:"Dusk · Sickly Sky",title:"The Weight of a Lie",text:[
+"Acre, 1191. The city has changed hands so many times that its people no longer ask who rules it: they ask how long it will last. The crusaders celebrate the conquest among makeshift churches and plundered warehouses. Beyond the walls, the survivors bury their dead without telling one banner from another.",
+"Two months ago a star fell in the hills. Since then, certain nobles have been handing out gold with a generosity that looks nothing like virtue. Animals are born blind near the crater. On clear nights, the bells ring by themselves.",
+"They call you Quill. Forger, thief, occasional interpreter of miracles. You have learned that a well-told lie can open more doors than an army. But tonight someone has asked for you. And that person pays far too well."],
+choices:[{label:"Find Grix at the Drowned Ferret tavern",desc:"An old accomplice. You never know whether he is helping you or selling you out."},{label:"Go straight to Orsolya Vane's bathhouse",desc:"The woman who rules the alleys rarely repeats an invitation."}]}};
+function V(id){const sc=scenes[id],e=lang==="en"&&ENSC[id];if(!e)return sc;return{...sc,...e,choices:sc.choices?sc.choices.map((c,i)=>({...c,...((e.choices||[])[i]||{})})):sc.choices}}
+const UI=[["#saveBtn",0,"⌑ Guardar","⌑ Save"],["#loadBtn",0,"↶ Cargar","↶ Load"],["#journalBtn",0,"☷ Crónica","☷ Chronicle"],[".brand small",0,"Crónicas de una ciudad condenada","Chronicles of a doomed city"],[".hero .eyebrow",0,"Acre · Tierra Santa · 1191","Acre · Holy Land · 1191"],[".hero h1",0,"La ciudad tiene hambre.<br>Los santos también mienten.","The city is hungry.<br>The saints lie too."],[".hero-copy p",0,"Una aventura narrativa de intriga, supervivencia y decisiones imposibles. En Acre, la verdad es una moneda más peligrosa que el oro.","A narrative adventure of intrigue, survival and impossible choices. In Acre, truth is a more dangerous coin than gold."],["footer",0,"UNA HISTORIA SOBRE EL PRECIO DE SOBREVIVIR · TUS DECISIONES CAMBIAN ACRE","A STORY ABOUT THE PRICE OF SURVIVING · YOUR CHOICES CHANGE ACRE"],["#intro .eyebrow",0,"Antes de que caiga la primera estrella","Before the first star falls"],["#intro h2",0,"¿Qué clase de mentira te mantiene vivo?","What kind of lie keeps you alive?"],["#intro .modal>p",0,"Quill no es un héroe. Tampoco es un monstruo. Es alguien que aprendió a sobrevivir en una ciudad donde cada bando llama virtud a su propia crueldad. Elige tu pasado: definirá tus talentos, tus deudas y la clase de persona que puedes llegar a ser.","Quill is no hero. Nor is he a monster. He learned to survive in a city where every side calls its own cruelty a virtue. Choose your past: it will shape your talents, your debts and the kind of person you may become."],
+[".origin",0,"<b>La Lengua de Plata</b><small>Persuasión +2 · Astucia +1<br>Sabes leer lo que la gente necesita oír.</small>","<b>The Silver Tongue</b><small>Charm +2 · Wit +1<br>You read what people need to hear.</small>"],[".origin",1,"<b>La Sombra</b><small>Astucia +2 · Temple +1<br>Las cerraduras hablan más que las personas.</small>","<b>The Shadow</b><small>Wit +2 · Nerve +1<br>Locks speak more than people do.</small>"],[".origin",2,"<b>La Hoja Contratada</b><small>Acero +2 · Temple +1<br>Has sobrevivido a guerras que no eran tuyas.</small>","<b>The Hired Blade</b><small>Steel +2 · Nerve +1<br>You have survived wars that were never yours.</small>"],
+[".status-head span",0,"Estado de Quill","Quill's Status"],[".stat span",0,"Salud","Health"],[".stat span",1,"Monedas","Coins"],[".stat span",2,"Sospecha","Suspicion"],[".sidepanel h3",0,"Vínculos","Bonds"],[".sidepanel h3",1,"Inventario","Inventory"],[".sidepanel h3",2,"Brújula moral","Moral compass"],[".sidepanel h3",3,"Rumores y memoria","Rumors &amp; memory"],["#closeJournal",0,"Cerrar ✕","Close ✕"],["#journal h2",0,"Crónica de Quill","Quill's Chronicle"]];
+function applyLang(){document.documentElement.lang=lang;UI.forEach(([s,i,es,en])=>{const el=document.querySelectorAll(s)[i];if(el)el.innerHTML=lang==="en"?en:es});
+$("langBtn").textContent=lang==="en"?"🌐 ES":"🌐 EN";$("begin").textContent=d("gate");$("gHint").textContent=d("hint");$("gEye").textContent=d("eye");$("cEye").textContent=d("eye");$("skip").textContent=d("skip");sb();
+document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));try{localStorage.setItem("acre_lang",lang)}catch(e){}if(state.origin)render()}
+function setLang(l){lang=l;applyLang()}
+$("langBtn").onclick=()=>setLang(lang==="en"?"es":"en");
+document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+/* ---- música + prólogo cinemático ---- */
+let bgm=null,music=false,skip=false,fadeT=null;
+function sb(){$("soundBtn").textContent="♫ "+d("snd")+": "+(music?"on":"off")}
+function fade(to,ms){clearInterval(fadeT);if(!bgm)return;const step=(to-bgm.volume)/(ms/50);fadeT=setInterval(()=>{const v=bgm.volume+step;if((step>=0&&v>=to)||(step<0&&v<=to)){bgm.volume=to;clearInterval(fadeT);if(to===0)bgm.pause()}else bgm.volume=Math.max(0,Math.min(1,v))},50)}
+function startMusic(){if(!bgm){bgm=new Audio("dido.mp3");bgm.loop=true;bgm.volume=0}bgm.play().then(()=>{music=true;fade(.55,5000);sb()}).catch(()=>{})}
+$("soundBtn").onclick=()=>{if(!bgm||!music){startMusic()}else{music=false;fade(0,600);sb()}};
+const CINE={es:["Acre, 1191.","Una estrella cayó en las colinas.\nDesde entonces, el oro se regala sin virtud.","Los animales nacen ciegos cerca del cráter.\nLas campanas suenan solas.","En esta ciudad, la verdad\nes la moneda más peligrosa.","Te llaman Quill.\nY alguien ha preguntado por ti."],en:["Acre, 1191.","A star fell in the hills.\nSince then, gold is given away without virtue.","Animals are born blind near the crater.\nThe bells ring by themselves.","In this city, truth\nis the most dangerous coin.","They call you Quill.\nAnd someone has asked for you."]};
+const wait=async ms=>{const t=Date.now();while(Date.now()-t<ms&&!skip)await new Promise(r=>setTimeout(r,100))};
+function endCine(){const c=$("cine");if(c.classList.contains("end"))return;c.classList.add("end");setTimeout(()=>{c.style.display="none"},1600);$("intro").classList.add("show")}
+async function playCine(){const c=$("cine");c.classList.add("go");startMusic();await wait(2200);const box=$("cineLine");
+for(let i=0;i<CINE[lang].length&&!skip;i++){if(i===2)$("bgB").style.backgroundImage=`url("${IMG.desert}")`,$("bgB").classList.add("on");
+box.innerHTML=CINE[lang][i].split("\n").map(x=>`<span>${x}</span>`).join("<br>");box.className="line in";await wait(i===0?3200:5200);box.className="line";await wait(1500)}
+if(!skip){$("ctitle").classList.add("show");await wait(5200)}endCine()}
+function initCine(){$("bgA").style.backgroundImage=`url("${IMG.city}")`;const em=$("embers");for(let i=0;i<26;i++){const s=document.createElement("span");s.className="ember";s.style.cssText=`left:${Math.random()*100}%;animation-duration:${6+Math.random()*7}s;animation-delay:${Math.random()*8}s;--dx:${(Math.random()*120-60)}px`;em.appendChild(s)}
+$("begin").onclick=playCine;$("skip").onclick=()=>{skip=true};applyLang()}
+initCine();
+</script>
+</body>
+</html>

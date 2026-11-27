@@ -82,6 +82,97 @@ footer{text-align:center;color:#777365;font:10px Inter,sans-serif;letter-spacing
 .go #skip{display:block}#langBtn{letter-spacing:.1em}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<style>
+/* ===== FASE 2h · Diseño de consecuencias e indicadores (solo CSS) ===== */
+.scene-note{position:relative;display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:14px 16px 14px 18px;font:italic 14px/1.55 'Crimson Pro',Georgia,serif;color:var(--ink);background:linear-gradient(135deg,#d5ad6812,#76a99b0d 60%,#0000);border:1px solid #d5ad6855;border-left:3px solid var(--gold);border-radius:6px;box-shadow:0 0 0 1px #0006 inset,0 6px 18px #0005;animation:noteIn .5s ease both}
+.scene-note:before{content:"✦";flex:0 0 auto;font:600 15px Cinzel,serif;color:var(--gold2);line-height:1.4;text-shadow:0 0 10px #d5ad6880}
+.scene-note:after{content:"Consecuencia";position:absolute;top:-9px;left:14px;padding:1px 8px;font:600 9px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#0b0d12;background:var(--gold);border-radius:2px}
+@keyframes noteIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.stats{gap:8px}
+.stat{position:relative;padding:10px 6px 9px;background:linear-gradient(180deg,#ffffff0a,#ffffff03);border:1px solid #d5ad6822;border-radius:6px;transition:border-color .3s,transform .2s}
+.stat:hover{border-color:#d5ad6866;transform:translateY(-1px)}
+.stat b{display:block;font:600 22px Cinzel,serif;color:var(--gold2);text-shadow:0 0 12px #d5ad6844}
+.stat span,.stat small{display:block;font:600 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.meter{height:6px;margin-top:9px;background:#0009;border:1px solid #ffffff10;border-radius:4px;box-shadow:inset 0 1px 3px #000a}
+.meter>i,.meter>span,.meter>div{display:block;height:100%;background:linear-gradient(90deg,#8a6a33,#d5ad68,#f0d69a);box-shadow:0 0 8px #d5ad6877;transition:width .6s ease}
+.status-head{padding-bottom:8px;border-bottom:1px solid #d5ad6822;margin-bottom:12px}
+.status-head span{color:var(--gold);font-family:Cinzel,serif;letter-spacing:.12em}
+.log-entry{padding:7px 0 7px 10px;border-bottom:1px dashed #ffffff12;border-left:2px solid #d5ad6833;margin-left:2px;font-family:'Crimson Pro',Georgia,serif}
+#dirPanel{border-color:#d5ad6833}
+#dirPanel h3{font-family:Cinzel,serif;color:var(--gold2);letter-spacing:.1em}
+#dirPanel p b{color:var(--gold2)}
+#dirPanel .empty{font-style:italic;color:var(--ink);border-left:2px solid var(--teal);padding-left:9px;margin-top:8px}
+.toast{background:linear-gradient(135deg,#1b2a24,#0f1714);border:1px solid #d5ad6866;border-radius:4px;box-shadow:0 8px 22px #000a;font-family:'Crimson Pro',Georgia,serif;font-size:14px;letter-spacing:.02em}
+</style>
+<style>
+/* ===== FASE 2i · Iconos SVG, ajustes PC/celular y animaciones de momentos clave ===== */
+.ico{width:15px;height:15px;vertical-align:-3px;margin-right:6px;flex:0 0 auto;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px #d5ad6855)}
+.ico.heart{stroke:#d46a6a;fill:#d46a6a22}
+.ico.coin{stroke:#e0bd6a}
+.ico.heat{stroke:#e07a4a}
+.stat>span{display:flex;align-items:center;justify-content:center;gap:0}
+.trait span{display:inline-flex;align-items:center}
+.choice .num{font-family:Cinzel,serif}
+@media (min-width:1100px){
+ .stats{gap:12px}
+ .stat{padding:14px 10px 12px}
+ .stat b{font-size:28px}
+ .stat span,.stat small{font-size:10px}
+ .ico{width:18px;height:18px;vertical-align:-4px}
+ .meter{height:7px}
+ .choice{padding:16px 18px}
+ .choice strong{font-size:16px}
+ .scene-note{font-size:16px;padding:16px 20px 16px 22px}
+ .log-entry{font-size:14px}
+ .status{padding:18px}
+}
+@media (max-width:640px){
+ .stat b{font-size:19px}
+ .stat span{font-size:8px;letter-spacing:.08em}
+ .ico{width:12px;height:12px;margin-right:4px}
+ .scene-note{font-size:13px;padding:12px 13px 12px 14px}
+ .choice{padding:11px 12px}
+}
+/* animaciones de momentos clave */
+@keyframes hurt{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 2px #d46a6a88 inset,0 0 22px #d46a6a66}}
+@keyframes alarm{0%,100%{box-shadow:none}40%{box-shadow:0 0 0 2px #e07a4a88 inset,0 0 22px #e07a4a66}}
+@keyframes heal{0%,100%{box-shadow:none}40%{box-shadow:0 0 0 2px #76a99b88 inset,0 0 22px #76a99b66}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes gleam{from{background-position:-200% 0}to{background-position:200% 0}}
+@keyframes seal{0%{transform:scale(.4) rotate(-20deg);opacity:0}70%{transform:scale(1.15) rotate(4deg);opacity:1}100%{transform:none}}
+.stat.hurt{animation:hurt 1.1s ease,shake .45s linear}
+.stat.alarm{animation:alarm 1.1s ease}
+.stat.heal{animation:heal 1.1s ease}
+#sceneTitle{animation:rise .7s ease both}
+#sceneText p{animation:rise .6s ease both}
+#sceneText p:nth-child(2){animation-delay:.15s}
+#sceneText p:nth-child(3){animation-delay:.3s}
+#choices .choice{animation:rise .45s ease both}
+#choices .choice:nth-child(2){animation-delay:.08s}
+#choices .choice:nth-child(3){animation-delay:.16s}
+#choices .choice:nth-child(4){animation-delay:.24s}
+.end-screen .seal{display:inline-block;animation:seal .9s cubic-bezier(.2,.8,.2,1) both}
+.end-screen h2{animation:rise .8s .2s ease both}
+.end-screen p{animation:rise .8s .35s ease both}
+.scene-note{background-size:200% 100%}
+.scene-note:not(:empty){background-image:linear-gradient(110deg,#0000 40%,#f0d69a16 50%,#0000 60%),linear-gradient(135deg,#d5ad6812,#76a99b0d 60%,#0000);animation:noteIn .5s ease both,gleam 2.6s .5s ease 1}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* ===== FASE 6 · Animaciones de revelaciones clave ===== */
+@keyframes revealIn{0%{opacity:0;letter-spacing:.3em;filter:blur(6px)}60%{opacity:1;filter:blur(0)}100%{letter-spacing:inherit}}
+@keyframes revealGlow{0%,100%{text-shadow:0 0 0 #0000}50%{text-shadow:0 0 22px #f0d69aaa,0 0 40px #d5ad6866}}
+@keyframes flashGold{0%{opacity:0}15%{opacity:.55}100%{opacity:0}}
+@keyframes lineIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+body.revelation #sceneTitle{animation:revealIn 1.2s ease both,revealGlow 2.4s ease 1.2s 1}
+body.revelation #sceneText p{animation:lineIn .8s ease both}
+body.revelation #sceneText p:nth-child(1){animation-delay:.2s}
+body.revelation #sceneText p:nth-child(2){animation-delay:.7s}
+body.revelation #sceneText p:nth-child(3){animation-delay:1.2s}
+body.revelation::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;background:radial-gradient(circle at 50% 35%,#f0d69a66,#d5ad6822 45%,#0000 70%);animation:flashGold 1.8s ease-out 1 both}
+body.revelation .choices{animation:rise .6s 1.6s ease both}
+</style>
 </head>
 <body>
 <div id="ambient"></div>
@@ -272,7 +363,7 @@ if(o.items)o.items.forEach(i=>{if(!state.items.includes(i)){state.items.push(i);
 if(o.rel)for(const k in o.rel)state.relations[k]=clamp(state.relations[k]+o.rel[k],-3,5);
 if(o.mor)for(const k in o.mor)state.morality[k]=clamp(state.morality[k]+o.mor[k],-5,8);
 if(o.flags)Object.assign(state.flags,o.flags);if(o.log)log(o.log);if(o.coins<0)log("Gastaste "+Math.abs(o.coins)+" monedas.");}
-function roll(stat,difficulty,edge){const die=1+Math.floor(Math.random()*6);state.rolls++;let bonus=state.stats[stat]||0;if(edge){const keys=Array.isArray(edge)?edge:[edge];bonus+=keys.filter(k=>state.relations[k]>0||state.flags[k]).length*2;}const total=die+bonus;return{die,total,bonus,ok:total>=difficulty,stat,difficulty}}
+function roll(stat,difficulty,edge){const die=1+Math.floor(rng()*6);state.rolls++;let bonus=state.stats[stat]||0;if(edge){const keys=Array.isArray(edge)?edge:[edge];bonus+=keys.filter(k=>state.relations[k]>0||state.flags[k]).length*2;}const total=die+bonus;return{die,total,bonus,ok:total>=difficulty,stat,difficulty}}
 function renderStatus(){
 $("health").textContent=state.hp+"/10";$("healthBar").style.width=(state.hp*10)+"%";$("coins").textContent=state.coins;$("heat").textContent=state.heat+"/10";$("heatBar").style.width=(state.heat*10)+"%";$("heatBar").style.background=state.heat>=7?"var(--red)":"var(--gold)";
 $("dayLabel").textContent=state.day<=1?d("n1"):state.day===2?d("n2"):d("dawn");
@@ -424,6 +515,366 @@ if(!skip){$("ctitle").classList.add("show");await wait(5200)}endCine()}
 function initCine(){$("bgA").style.backgroundImage=`url("${IMG.city}")`;const em=$("embers");for(let i=0;i<26;i++){const s=document.createElement("span");s.className="ember";s.style.cssText=`left:${Math.random()*100}%;animation-duration:${6+Math.random()*7}s;animation-delay:${Math.random()*8}s;--dx:${(Math.random()*120-60)}px`;em.appendChild(s)}
 $("begin").onclick=playCine;$("skip").onclick=()=>{skip=true};applyLang()}
 initCine();
+</script>
+<script>
+/* ===== FASE 2 · Director de Juego, semilla, ranuras, legado (100% local) ===== */
+const T=(es,en)=>lang==="en"?en:es;
+const rng=()=>{let t=(state.rs=(state.rs+0x6D2B79F5)>>>0);t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+const LK="acre_legacy",SK=n=>"acre_slot_"+n,AK="acre_auto";
+function ensure(){const d={tension:10,omens:0,worldFlags:{},eventHistory:[],lastEvent:null,ended:false,version:3,protagonist:"quill"};for(const k in d)if(state[k]===undefined)state[k]=d[k];if(!state.seed){state.seed=(Date.now()^0x9E3779B9)>>>0;state.rs=state.seed}}
+function leg(){try{const l=JSON.parse(localStorage.getItem(LK));if(l&&l.version===1)return l}catch(e){}return{version:1,endingsUnlocked:[],totalRuns:0,totalDeaths:0,totalEndings:0,protagonistsUnlocked:["quill"],chronicles:[]}}
+function saveLeg(l){try{localStorage.setItem(LK,JSON.stringify(l))}catch(e){}}
+const EV=[
+{id:"patrol",cd:4,when:s=>s.heat>=7,es:"Una patrulla te reconoce. El capitán lleva el sello de Roque.",en:"A patrol recognises you. The captain bears Roque's seal.",fx:s=>{s.coins=Math.max(0,s.coins-3);s.heat=Math.min(10,s.heat+1)}},
+{id:"healer",cd:5,when:s=>s.hp<=3,es:"Una anciana de la Cisterna venda tus heridas sin pedir nombre.",en:"An old woman from the Cistern binds your wounds without asking a name.",fx:s=>{s.hp=Math.min(10,s.hp+3)}},
+{id:"job",cd:5,when:s=>s.coins<=2,es:"Corre el rumor de un trabajo peligroso que paga bien.",en:"Word spreads of a dangerous job that pays well.",fx:s=>{s.coins+=4;s.heat=Math.min(10,s.heat+1)}},
+{id:"leak",cd:6,when:s=>s.relations.grix<0,es:"Grix ha vendido tu paradero por unas monedas.",en:"Grix sold your whereabouts for a few coins.",fx:s=>{s.heat=Math.min(10,s.heat+1)}},
+{id:"routes",cd:6,when:s=>s.relations.yasmin>=2,es:"Yasmin te enseña un camino clandestino que evita las patrullas.",en:"Yasmin shows you a hidden path past the patrols.",fx:s=>{s.heat=Math.max(0,s.heat-2)}},
+{id:"omen",cd:4,when:s=>s.omens>=7,es:"Las campanas suenan solas. La luz verde late sobre las murallas.",en:"The bells ring by themselves. Green light pulses over the walls.",fx:s=>{s.heat=Math.max(0,s.heat-1)}},
+{id:"riot",cd:6,when:s=>s.tension>=80,es:"El hambre estalla en disturbios. Alguien te empuja contra una pared.",en:"Hunger breaks into riots. Someone shoves you into a wall.",fx:s=>{s.hp=Math.max(1,s.hp-1);s.tension-=10}},
+{id:"alms",cd:5,when:s=>s.morality.mercy>=2&&s.tension>=40,es:"Los refugiados a los que ayudaste comparten contigo su pan.",en:"The refugees you helped share their bread with you.",fx:s=>{s.hp=Math.min(10,s.hp+1);s.coins+=2}}];
+function director(id){const sc=scenes[id];if(!sc||sc.end||id==="prologue")return;ensure();state.tension=clamp(state.tension+3+(state.heat>=7?4:0),0,100);state.omens=clamp(Math.floor(state.tension/12),0,10);
+const n=state.eventHistory.length+state.rolls;const ok=EV.filter(e=>e.when(state)&&!state.eventHistory.some(h=>h.id===e.id&&state.rolls-h.at<e.cd));
+if(ok.length&&rng()<.55){const e=ok[Math.floor(rng()*ok.length)];e.fx(state);state.tension=clamp(state.tension,0,100);state.eventHistory.push({id:e.id,at:state.rolls});state.lastEvent=e.id;const tx=T(e.es,e.en);log(tx);state.rumors.push(tx);if(state.rumors.length>8)state.rumors.shift();toast("✦ "+tx)}paintDir()}
+function paintDir(){let el=$("dirPanel");if(!el){el=document.createElement("section");el.id="dirPanel";el.className="panel sidepanel";document.querySelector("aside").prepend(el)}const e=EV.find(x=>x.id===state.lastEvent);
+el.innerHTML=`<h3>${T("El Director","The Director")}</h3><p>${T("Tensión de Acre","Acre's tension")}: <b>${state.tension}/100</b> · ${T("Presagios","Omens")}: <b>${state.omens}/10</b></p><p class="empty">${e?"«"+T(e.es,e.en)+"»":T("La ciudad observa en silencio.","The city watches in silence.")}</p>`}
+function packSave(){ensure();return{game:"The Gilded Lies of Acre",version:3,type:"save",protagonist:state.protagonist,seed:state.seed,scene:state.scene,day:state.day,hp:state.hp,coins:state.coins,heat:state.heat,timestamp:new Date().toISOString(),state:JSON.parse(JSON.stringify(state))}}
+function validSave(o){return o&&o.game==="The Gilded Lies of Acre"&&o.type==="save"&&o.version>=2&&o.state&&typeof o.state==="object"&&scenes[o.state.scene]&&Number.isFinite(o.state.hp)&&Number.isFinite(o.state.coins)&&o.state.stats&&o.state.relations&&Array.isArray(o.state.items)}
+function applySave(o){const s=JSON.parse(JSON.stringify(o.state));for(const k of Object.keys(state))delete state[k];Object.assign(state,s);ensure();state.ended=!!scenes[state.scene].end;render();paintDir()}
+function wr(k,o){try{localStorage.setItem(k,JSON.stringify(o));return true}catch(e){toast(T("No se pudo guardar.","Could not save."));return false}}
+function rd(k){try{const o=JSON.parse(localStorage.getItem(k));return validSave(o)?o:null}catch(e){return null}}
+function ago(t){const m=Math.round((Date.now()-new Date(t))/60000);return m<1?T("ahora","now"):m<60?m+" min":m<1440?Math.round(m/60)+" h":Math.round(m/1440)+" d"}
+function openSlots(){let m=$("slotsM");if(!m){m=document.createElement("div");m.id="slotsM";m.className="overlay";document.body.appendChild(m);m.onclick=e=>{if(e.target===m)m.classList.remove("show")}}
+let h=`<div class="modal"><button class="minor" style="float:right" onclick="$('slotsM').classList.remove('show')">✕</button><h2>${T("Archivo de partidas","Save archive")}</h2>`;
+for(let n=1;n<=3;n++){const o=rd(SK(n));h+=`<p><b>${T("Ranura","Slot")} ${n}</b> · ${o?`Quill · ${o.scene} · ♥${o.hp} ◈${o.coins} · ${T("hace","")} ${ago(o.timestamp)}`:T("Vacía","Empty")}<br><button class="minor" onclick="slotSave(${n})">${T("Guardar","Save")}</button> <button class="minor" ${o?"":"disabled"} onclick="slotLoad(${n})">${T("Cargar","Load")}</button></p>`}
+const a=rd(AK);h+=`<p><b>${T("Autoguardado","Autosave")}</b> · ${a?a.scene:T("Vacío","Empty")} <button class="minor" ${a?"":"disabled"} onclick="slotLoad('auto')">${T("Recuperar","Recover")}</button></p>
+<p><button class="minor" onclick="exportJ('save')">${T("Exportar partida","Export save")}</button> <button class="minor" onclick="exportJ('legacy')">${T("Exportar legado","Export legacy")}</button> <button class="minor" onclick="$('impF').click()">${T("Importar JSON","Import JSON")}</button><input id="impF" type="file" accept=".json,application/json" style="display:none" onchange="importJ(this)"></p></div>`;m.innerHTML=h;m.classList.add("show")}
+function slotSave(n){if(wr(SK(n),packSave())){toast(T("Partida guardada.","Game saved."));openSlots()}}
+function slotLoad(n){const o=rd(n==="auto"?AK:SK(n));if(!o){toast(T("Partida dañada o vacía.","Save damaged or empty."));return}applySave(o);$("slotsM").classList.remove("show");toast(T("Partida cargada.","Game loaded."))}
+function dl(name,o){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),999)}
+function exportJ(t){if(t==="legacy")dl("acre_legacy.json",{game:"The Gilded Lies of Acre",type:"legacy",version:1,legacy:leg()});else dl("acre_save_"+state.seed+".json",packSave())}
+function importJ(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o.game==="The Gilded Lies of Acre"&&o.type==="legacy"&&o.legacy&&o.legacy.version===1&&Array.isArray(o.legacy.endingsUnlocked)){saveLeg(o.legacy);toast(T("Legado importado.","Legacy imported."))}else if(validSave(o)){applySave(o);$("slotsM").classList.remove("show");toast(T("Partida importada.","Save imported."))}else throw 0}catch(e){toast(T("Archivo no válido: nada fue modificado.","Invalid file: nothing was changed."))}inp.value=""};r.readAsText(f)}
+function openLegacy(){const l=leg();let m=$("slotsM");if(!m){openSlots()}m=$("slotsM");m.innerHTML=`<div class="modal"><button class="minor" style="float:right" onclick="$('slotsM').classList.remove('show')">✕</button><h2>${T("Crónicas de Acre","Chronicles of Acre")}</h2><p>${T("Partidas","Runs")}: ${l.totalRuns} · ${T("Muertes","Deaths")}: ${l.totalDeaths} · ${T("Finales","Endings")}: ${l.totalEndings}</p>${l.chronicles.slice().reverse().map(c=>`<p><b style="color:var(--gold)">${c.ending}</b> · ${c.protagonist} · ${T("día","day")} ${c.day} · ${T("tensión","tension")} ${c.tension} · ${c.date.slice(0,10)}</p>`).join("")||"<p class='empty'>"+T("Aún no hay crónicas.","No chronicles yet.")+"</p>"}</div>`;m.classList.add("show")}
+function recordEnd(id){if(state.ended)return;state.ended=true;const l=leg(),dead=id==="endingLost"||id==="endingCaught";l.totalEndings++;if(dead)l.totalDeaths++;if(!l.endingsUnlocked.includes(id))l.endingsUnlocked.push(id);l.chronicles.push({ending:V(id).title||id,protagonist:"Quill",day:state.day,tension:state.tension,seed:state.seed,date:new Date().toISOString()});if(l.chronicles.length>60)l.chronicles.shift();saveLeg(l);try{localStorage.removeItem(AK)}catch(e){}}
+const _enter=enter;enter=function(id,note){ensure();_enter(id,note);const cur=state.scene;if(scenes[cur].end)recordEnd(cur);else{director(cur);wr(AK,packSave())}};
+const _start=start;start=function(o){for(const k of ["seed","rs","ended"])delete state[k];ensure();state.tension=10;state.omens=0;state.eventHistory=[];state.lastEvent=null;const l=leg();l.totalRuns++;saveLeg(l);_start(o)};
+$("saveBtn").onclick=openSlots;$("loadBtn").onclick=openSlots;
+const lb=document.createElement("button");lb.className="tool";lb.textContent="✦ "+T("Legado","Legacy");lb.onclick=openLegacy;$("journalBtn").after(lb);
+ensure();paintDir();
+</script>
+<script>
+/* ===== FASE 2b · Yasmin, Anselm, facciones, epílogos, desbloqueos ===== */
+let PROT="quill";
+const PN={quill:"Quill",yasmin:"Yasmin",anselm:"Anselm"};
+const BASE={yasmin:{wit:2,charm:1,steel:3,nerve:2},anselm:{wit:1,charm:3,steel:1,nerve:3}};
+const OKEY={tongue:"charm",shadow:"wit",blade:"steel"};
+itemNames.symbol="Símbolo de los olvidados";_in.symbol="Symbol of the forgotten";
+const F=()=>state.factions||(state.factions={order:0,network:0,refugees:0,hollow:0});
+const cl=(n)=>Math.max(-20,Math.min(20,n));
+Object.assign(scenes,{
+yasminStart:{chapter:"Prólogo · La que conoce los caminos",place:"desert",weather:"Anochecer · Luz verde",title:"La señal en el cráter",text:["Desde el Pozo de las Palmeras ves latir una luz verde sobre las colinas. Es idéntica a la que seguía tu hermano la noche en que desapareció.","Los contrabandistas dicen que nadie vuelve del cráter. Tú sabes que nadie ha vuelto porque nadie ha sabido leer el camino."],choices:[
+{label:"Seguir la luz sola, sin que nadie te vea",desc:"Temple contra 7.",check:["nerve",7],to:"yasminTrail",failureTo:"yasminTrail",failure:{hp:-2},success:{heat:0}},
+{label:"Comprar información a los contrabandistas",desc:"Persuasión contra 6. Cuesta 3 monedas.",check:["charm",6],to:"yasminTrail",failureTo:"yasminTrail",effect:{coins:-3},success:{rel:{grix:1}},failure:{heat:1}}]},
+yasminTrail:{chapter:"Prólogo · La que conoce los caminos",place:"desert",weather:"Madrugada · Viento del este",title:"Huellas que no son de nadie",text:["Entre las rocas encuentras la correa de tu hermano, enterrada a propósito. Alguien quiere que sepas que estuvo aquí… y que no puedes seguirle.","De vuelta hacia Acre, un grupo de refugiados te pide que los guíes lejos de las patrullas. Cada hora perdida es una hora menos de ventaja sobre la luz."],choices:[
+{label:"Guiar a los refugiados hasta la Cisterna",desc:"Acero contra 6. Misericordia.",check:["steel",6],to:"preparation",failureTo:"preparation",mor:{mercy:2},rel:{yasmin:1},failure:{hp:-1}},
+{label:"Seguir el rastro de la estrella",desc:"Astucia contra 7. Verdad y sospecha.",check:["wit",7],to:"preparation",failureTo:"preparation",mor:{truth:1},success:{items:["map"]},failure:{heat:1}}]},
+anselmStart:{chapter:"Prólogo · El hombre que escribió la mentira",place:"crypt",weather:"Noche · Velas bajas",title:"Los documentos de la Orden",text:["En las Catacumbas copiaste durante años las cartas de Roque. Esta noche entiendes lo que decían: la estrella es conocida, y sus efectos han sido ocultados.","Si hablas, la Orden te llamará hereje. Si callas, el hambre y los ciegos serán obra de tu pluma."],choices:[
+{label:"Copiar los documentos y esconderlos",desc:"Astucia contra 6.",check:["wit",6],to:"anselmDoc",failureTo:"anselmDoc",success:{items:["letter"]},failure:{heat:1},mor:{truth:1}},
+{label:"Confrontar al archivero",desc:"Persuasión contra 7.",check:["charm",7],to:"anselmDoc",failureTo:"anselmDoc",mor:{truth:2},failure:{hp:-1,heat:1}}]},
+anselmDoc:{chapter:"Prólogo · El hombre que escribió la mentira",place:"palace",weather:"Alba · Campanas",title:"La fe como instrumento",text:["Orsolya te ofrece refugio a cambio de lo que sabes. Los refugiados te piden que reces por ellos. Roque te manda llamar.","Todos quieren tu voz. Ninguno quiere tu verdad entera."],choices:[
+{label:"Aceptar la protección de Orsolya",desc:"Ganas un vínculo y pierdes algo de libertad.",to:"preparation",rel:{orsolya:1},mor:{ambition:1},effect:{coins:3}},
+{label:"Predicar entre los refugiados",desc:"Temple contra 6.",check:["nerve",6],to:"preparation",failureTo:"preparation",mor:{mercy:2},failure:{hp:-1},success:{items:["herb"]}}]}});
+Object.assign(ENSC,{
+yasminStart:{chapter:"Prologue · She Who Knows the Forgotten Roads",weather:"Dusk · Green light",title:"The Signal at the Crater",text:["From the Palm Well you watch a green light pulse over the hills. It is the same light your brother followed the night he vanished.","Smugglers say nobody returns from the crater. You know nobody has returned because nobody could read the road."],choices:[{label:"Follow the light alone, unseen",desc:"Nerve vs 7."},{label:"Buy information from the smugglers",desc:"Charm vs 6. Costs 3 coins."}]},
+yasminTrail:{chapter:"Prologue · She Who Knows the Forgotten Roads",weather:"Before dawn · East wind",title:"Tracks Nobody Made",text:["Among the rocks you find your brother's strap, buried on purpose. Someone wants you to know he was here… and that you cannot follow him.","Heading back to Acre, refugees ask you to guide them past the patrols. Every hour lost is an hour behind the light."],choices:[{label:"Guide the refugees to the Cistern",desc:"Steel vs 6. Mercy."},{label:"Follow the star's trail",desc:"Wit vs 7. Truth and suspicion."}]},
+anselmStart:{chapter:"Prologue · The Man Who Wrote the Lie",weather:"Night · Low candles",title:"The Order's Documents",text:["In the Catacombs you copied Roque's letters for years. Tonight you understand them: the star is known, and its effects have been hidden.","If you speak, the Order will call you a heretic. If you stay silent, hunger and blindness are your pen's work."],choices:[{label:"Copy the documents and hide them",desc:"Wit vs 6."},{label:"Confront the archivist",desc:"Charm vs 7."}]},
+anselmDoc:{chapter:"Prologue · The Man Who Wrote the Lie",weather:"Dawn · Bells",title:"Faith as an Instrument",text:["Orsolya offers shelter in exchange for what you know. The refugees ask you to pray for them. Roque summons you.","Everyone wants your voice. No one wants your whole truth."],choices:[{label:"Accept Orsolya's protection",desc:"A bond gained, some freedom lost."},{label:"Preach among the refugees",desc:"Nerve vs 6."}]}});
+// selector de protagonista
+(function(){const first=document.querySelector("#intro .origin");if(!first)return;const w=document.createElement("div");w.style.cssText="display:flex;gap:8px;margin:10px 0";
+["quill","yasmin","anselm"].forEach(k=>{const b=document.createElement("button");b.className="minor";b.textContent=PN[k];b.dataset.p=k;b.onclick=()=>{PROT=k;w.querySelectorAll("button").forEach(x=>x.style.outline=x.dataset.p===k?"2px solid var(--gold)":"none")};w.appendChild(b)});w.firstChild.style.outline="2px solid var(--gold)";first.parentNode.insertBefore(w,first)})();
+const _s2=start;
+start=function(o){state.protagonist=PROT;if(PROT==="quill")return _s2(o);
+for(const k of ["seed","rs","ended","factions"])delete state[k];ensure();state.tension=10;state.omens=0;state.eventHistory=[];state.lastEvent=null;const l=leg();l.totalRuns++;saveLeg(l);
+state.origin=o;state.stats={...BASE[PROT]};state.stats[OKEY[o]]++;state.hp=10;state.coins=PROT==="yasmin"?8:6;state.items=PROT==="yasmin"?["dagger","herb"]:["key"];state.flags.metGrix=PROT==="yasmin";
+if(leg().achievements&&leg().achievements.includes("symbol"))state.items.push("symbol");
+$("intro").classList.remove("show");log(PN[PROT]+" · "+o);enter(PROT+"Start")};
+// facciones
+const _ch=choose;choose=function(c){const m0={...state.morality},r0={...state.relations},h0=state.heat;_ch(c);const f=F(),dm=k=>(state.morality[k]||0)-(m0[k]||0);
+f.refugees=cl(f.refugees+dm("mercy")*4);f.order=cl(f.order-(state.heat-h0)*2-dm("truth")*2);f.network=cl(f.network+((state.relations.orsolya||0)-(r0.orsolya||0))*4+dm("ambition")*2);f.hollow=cl(f.hollow+dm("ambition")+(state.omens>=7?1:0));paintDir()};
+EV.push({id:"refugeAid",cd:6,when:s=>F().refugees>=8,es:"Los refugiados esconden tu rastro entre sus fuegos.",en:"The refugees hide your trail among their fires.",fx:s=>{s.heat=Math.max(0,s.heat-2)}},{id:"orderHunt",cd:6,when:s=>F().order<=-8,es:"La Orden de Roque ofrece recompensa por tu cabeza.",en:"Roque's Order posts a bounty on your head.",fx:s=>{s.heat=Math.min(10,s.heat+1)}});
+paintDir=function(){let el=$("dirPanel");if(!el){el=document.createElement("section");el.id="dirPanel";el.className="panel sidepanel";document.querySelector("aside").prepend(el)}const e=EV.find(x=>x.id===state.lastEvent),f=F();
+el.innerHTML=`<h3>${T("El Director","The Director")}</h3><p>${T("Tensión","Tension")}: <b>${state.tension}/100</b> · ${T("Presagios","Omens")}: <b>${state.omens}/10</b></p><p>${T("Orden","Order")} ${f.order} · ${T("Red","Network")} ${f.network} · ${T("Refugiados","Refugees")} ${f.refugees} · ${T("Huecos","Hollows")} ${f.hollow}</p><p class="empty">${e?"«"+T(e.es,e.en)+"»":T("La ciudad observa en silencio.","The city watches in silence.")}</p>`};
+// epílogo dinámico
+const FAM={endingCaught:["La caída","The Fall"],endingLost:["La caída","The Fall"],endingRich:["La fuga","The Escape"],endingDouble:["El ascenso en las sombras","Rise in the Shadows"],endingCon:["El ascenso en las sombras","Rise in the Shadows"],endingSmash:["La verdad enterrada","The Buried Truth"],endingSacrifice:["El sacrificio","The Sacrifice"]};
+function epilogue(){const r=state.relations,m=state.morality,f=F(),L=[];
+if(PROT!=="yasmin")L.push(r.yasmin>=2?T("Yasmin guía a los olvidados lejos de Acre y no deja de buscar a su hermano.","Yasmin leads the forgotten out of Acre and never stops searching for her brother."):T("Yasmin desaparece en el desierto; nadie sabe si encontró la luz.","Yasmin vanishes into the desert; no one knows if she found the light."));
+L.push(r.grix>=2?T("Grix abre una taberna y deja una silla vacía a tu nombre.","Grix opens a tavern and keeps a chair empty in your name."):r.grix<0?T("Grix vive del dinero que le dieron por tu nombre.","Grix lives on the money paid for your name."):T("Grix se pierde en los muelles.","Grix is lost among the docks."));
+if(PROT!=="anselm")L.push(m.truth>=2?T("Anselm copia la verdad en cien manuscritos.","Anselm copies the truth into a hundred manuscripts."):T("Anselm vuelve a las Catacumbas y calla.","Anselm returns to the Catacombs and stays silent."));
+L.push(r.orsolya>=2?T("Orsolya amplía su red; ahora te debe un favor.","Orsolya widens her network; she now owes you a favour."):T("Orsolya cobra todas sus deudas, menos la tuya.","Orsolya collects every debt but yours."));
+L.push(m.truth>=2?T("Roque cae en desgracia cuando los documentos salen a la luz.","Roque falls from grace when the documents surface."):T("Roque conserva sus almacenes y su silencio.","Roque keeps his warehouses and his silence."));
+L.push(m.mercy>=3||f.refugees>=8?T("Los refugiados sobreviven al invierno.","The refugees survive the winter."):T("Los refugiados quedan atrás, sin pan ni estandarte.","The refugees are left behind, without bread or banner."));
+L.push(state.tension>=80?T("Acre arde: las facciones se destruyen entre sí.","Acre burns: the factions tear each other apart."):T("Acre sigue en pie, herida pero viva.","Acre still stands, wounded but alive."));
+return `<div class="end-screen"><h2>${T("El destino de los que quedaron atrás","The Fate of Those Left Behind")}</h2><p><b>${T("Familia de final","Ending family")}:</b> ${T(...FAM[state.scene]||["—","—"])} · ${PN[PROT]}</p>${L.map(x=>"<p>"+x+"</p>").join("")}</div>`}
+const _r=render;render=function(){_r();const h=document.querySelector(".status-head span");if(h)h.textContent=T("Estado de ","State of ")+PN[state.protagonist||"quill"];PROT=state.protagonist||PROT;if(scenes[state.scene].end)$("choices").insertAdjacentHTML("afterbegin",epilogue())};
+// legado: desbloqueos
+const _rec=recordEnd;recordEnd=function(id){if(state.ended)return;const dead=id==="endingLost"||id==="endingCaught",p=state.protagonist||"quill";_rec(id);const l=leg();l.protagonistsUnlocked=["quill","yasmin","anselm"];l.completed=l.completed||{};l.achievements=l.achievements||[];const add=a=>{if(!l.achievements.includes(a)){l.achievements.push(a);toast("🏆 "+a)}};
+if(!dead){l.completed[p]=1;add("origin:"+p);}if(state.morality.mercy>=3)add("symbol");if(Object.keys(l.completed).length>=3)add("scene:tres-perspectivas");if(["endingRich","endingDouble","endingCon","endingSmash","endingSacrifice"].every(e=>l.endingsUnlocked.includes(e)))add("challenge:linterna");saveLeg(l)};
+const _ol=openLegacy;openLegacy=function(){_ol();const l=leg(),m=$("slotsM").querySelector(".modal");if(m&&l.achievements&&l.achievements.length)m.insertAdjacentHTML("beforeend","<h3>"+T("Desbloqueos","Unlocks")+"</h3><p>"+l.achievements.join(" · ")+"</p>")};
+paintDir();
+</script>
+
+
+<script>
+/* ===== FASE 2c · Escenas propias de Yasmin y Anselm + finales personales ===== */
+const mk=(chapter,place,weather,title,text,choices)=>({chapter,place,weather,title,text,choices});
+Object.assign(scenes,{
+yasminA:mk("Capítulo II · La ruta de los contrabandistas","alley","Noche · Humo de lámparas","El túnel bajo las murallas",["Los contrabandistas conocen un túnel que desemboca cerca del palacio la noche de San Elmo. Te lo ofrecen a cambio de un favor.","No confías en ellos. Pero tu hermano también confió en una promesa."],[
+{label:"Aceptar el mensaje que te piden entregar",desc:"+3 monedas y un vínculo con la Red de Orsolya.",to:"palaceGate",effect:{coins:3},rel:{orsolya:1},set:{smuggler:true}},
+{label:"Cruzar sola por las azoteas",desc:"Acero contra 7.",check:["steel",7],to:"palaceGate",failureTo:"palaceGate",success:{heat:-1},failure:{hp:-1}}]),
+yasminB:mk("Capítulo IV · El símbolo de tu hermano","desert","Madrugada · Luz verde","Lo que dejó la luz",["En el banquete viste un grabado idéntico al de la correa de tu hermano. Alguien de la Orden lo conoce.","Puedes seguir el símbolo hasta su origen, o guardarlo y pensar en los vivos que aún dependen de ti."],[
+{label:"Seguir el símbolo hasta el Observatorio",desc:"Astucia contra 7. Verdad y sospecha.",check:["wit",7],to:"revelation",failureTo:"revelation",mor:{truth:1},set:{starTrail:true},failure:{heat:1}},
+{label:"Guardarlo y ayudar a quienes están aquí",desc:"Misericordia y un vínculo con Grix.",to:"revelation",mor:{mercy:1},rel:{grix:1}}]),
+yasminC:mk("Capítulo V · Los vivos o la luz","crypt","Antes del alba · Viento del este","La decisión de Yasmin",["Los refugiados esperan una evacuación al amanecer. En las colinas, la luz late otra vez, más cerca.","No puedes estar en los dos sitios."],[
+{label:"Llevar a los refugiados al Pozo de las Palmeras",desc:"Acero contra 6. Misericordia.",check:["steel",6],to:"docks",failureTo:"docks",mor:{mercy:2},set:{guardian:true},failure:{hp:-1}},
+{label:"Perseguir la luz",desc:"Temple contra 7.",check:["nerve",7],to:"docks",failureTo:"docks",mor:{truth:1},set:{hunter:true},failure:{hp:-2}}]),
+anselmA:mk("Capítulo III · El escriba en la fiesta","palace","Noche · Campanas de San Elmo","Una cara conocida",["Reconoces a la mitad de los invitados: has copiado sus cartas. Roque, desde el estrado, te mira un segundo de más.","Entrar con la túnica puede abrirte puertas… o delatarte."],[
+{label:"Presentarte como confesor del palacio",desc:"Persuasión contra 7.",check:["charm",7],to:"palaceGate",failureTo:"palaceGate",set:{confessor:true},failure:{heat:1}},
+{label:"Entrar por las cocinas",desc:"Astucia contra 6.",check:["wit",6],to:"palaceGate",failureTo:"palaceGate",failure:{hp:-1}}]),
+anselmB:mk("Capítulo IV · Lo que dicen los libros","crypt","Noche · Velas bajas","El peso de lo escrito",["Los documentos que escondiste prueban que Roque sabía lo de la estrella. También prueban que la Orden lo permitió.","Leerlos en voz alta es herejía. Quemarlos es complicidad."],[
+{label:"Leerlos ante la Orden",desc:"Temple contra 8. Verdad.",check:["nerve",8],to:"revelation",failureTo:"revelation",mor:{truth:2},set:{heretic:true},failure:{heat:2}},
+{label:"Quemar los más peligrosos",desc:"Ambición; la sospecha baja.",to:"revelation",mor:{ambition:1},set:{keeper:true},effect:{heat:-1}}]),
+anselmC:mk("Capítulo V · La fe como instrumento","city","Alba · Cielo abierto","Quién carga con la culpa",["Los fieles te siguen. Si les pides que protejan la Linterna, lo harán. Si les pides la verdad, quizá te abandonen.","Sabes que una fe puede justificar cualquier cosa. También lo que estás por pedir."],[
+{label:"Pedir a los fieles que protejan la Linterna",desc:"Persuasión contra 7.",check:["charm",7],to:"docks",failureTo:"docks",mor:{ambition:1,mercy:1},set:{preceptor:true}},
+{label:"Cargar tú solo con la culpa",desc:"Temple contra 6.",check:["nerve",6],to:"docks",failureTo:"docks",mor:{truth:1},set:{martyr:true},failure:{hp:-1}}])});
+const E=(c,w,t,x,ch)=>({chapter:c,weather:w,title:t,text:x,choices:ch});
+Object.assign(ENSC,{
+yasminA:E("Chapter II · The Smugglers' Road","Night · Lamp smoke","The Tunnel Under the Walls",["The smugglers know a tunnel that surfaces near the palace on St. Elmo's night. They offer it in exchange for a favour.","You don't trust them. But your brother trusted a promise too."],[{label:"Accept the message they want delivered",desc:"+3 coins and a bond with Orsolya's Network."},{label:"Cross alone over the rooftops",desc:"Steel vs 7."}]),
+yasminB:E("Chapter IV · Your Brother's Symbol","Before dawn · Green light","What the Light Left",["At the banquet you saw an engraving identical to your brother's strap. Someone in the Order knows it.","You can follow the symbol to its source, or keep it and think of the living who still depend on you."],[{label:"Follow the symbol to the Observatory",desc:"Wit vs 7. Truth and suspicion."},{label:"Keep it and help those who are here",desc:"Mercy and a bond with Grix."}]),
+yasminC:E("Chapter V · The Living or the Light","Before dawn · East wind","Yasmin's Choice",["The refugees wait for an evacuation at dawn. In the hills, the light pulses again, closer.","You cannot be in both places."],[{label:"Take the refugees to the Palm Well",desc:"Steel vs 6. Mercy."},{label:"Chase the light",desc:"Nerve vs 7."}]),
+anselmA:E("Chapter III · The Scribe at the Feast","Night · St. Elmo's bells","A Familiar Face",["You recognise half the guests: you copied their letters. From the dais, Roque looks at you a second too long.","The habit may open doors… or give you away."],[{label:"Present yourself as the palace confessor",desc:"Charm vs 7."},{label:"Enter through the kitchens",desc:"Wit vs 6."}]),
+anselmB:E("Chapter IV · What the Books Say","Night · Low candles","The Weight of the Written",["The documents you hid prove Roque knew about the star. They also prove the Order allowed it.","Reading them aloud is heresy. Burning them is complicity."],[{label:"Read them before the Order",desc:"Nerve vs 8. Truth."},{label:"Burn the most dangerous ones",desc:"Ambition; suspicion drops."}]),
+anselmC:E("Chapter V · Faith as an Instrument","Dawn · Open sky","Who Carries the Guilt",["The faithful follow you. Ask them to guard the Lantern and they will. Ask for the truth and they may leave.","You know a faith can justify anything. Even what you are about to ask."],[{label:"Ask the faithful to guard the Lantern",desc:"Charm vs 7."},{label:"Carry the guilt alone",desc:"Nerve vs 6."}])});
+const _V=V;V=function(id){const s=_V(id),p=state.protagonist;if(!p||p==="quill"||!s)return s;const n=PN[p],r=x=>typeof x==="string"?x.replace(/Quill/g,n):x;return{...s,title:r(s.title),text:s.text&&s.text.map(r),choices:s.choices&&s.choices.map(c=>({...c,label:r(c.label),desc:r(c.desc)}))}};
+const RT={yasmin:{palaceGate:"yasminA",revelation:"yasminB",docks:"yasminC"},anselm:{palaceGate:"anselmA",revelation:"anselmB",docks:"anselmC"}};
+const _e4=enter;enter=function(id,note){const r=RT[state.protagonist];if(r&&r[id]&&!state.flags["i_"+id]){state.flags["i_"+id]=1;id=r[id]}return _e4(id,note)};
+function personal(){const f=state.flags,p=state.protagonist||"quill",s=state.scene,dead=s==="endingLost"||s==="endingCaught";if(dead)return T("Tu historia termina aquí. Acre no perdona.","Your story ends here. Acre does not forgive.");
+if(p==="yasmin")return f.guardian?T("La guardiana de los olvidados","The Guardian of the Forgotten"):f.hunter?T("La cazadora de la estrella","The Star Hunter"):T("La última fugitiva","The Last Fugitive");
+if(p==="anselm")return f.heretic?T("El hereje","The Heretic"):f.keeper?T("El custodio de la Linterna","Keeper of the Lantern"):f.preceptor?T("El nuevo preceptor","The New Preceptor"):T("El mártir","The Martyr");
+return({endingCon:T("El vendedor de estrellas","The Star Seller"),endingRich:T("El superviviente","The Survivor"),endingSmash:T("El santo anónimo","The Anonymous Saint"),endingDouble:T("El ascenso en las sombras","Rise in the Shadows")})[s]||T("El hombre de las mil mentiras","The Man of a Thousand Lies")}
+const _ep=epilogue;epilogue=function(){const h=_ep(),i=h.lastIndexOf("</div>");return h.slice(0,i)+`<p><b>${T("Final personal","Personal ending")}:</b> ${personal()}</p>`+h.slice(i)};
+</script>
+<script>
+/* ===== FASE 2d · Eventos de ubicación y desbloqueos jugables ===== */
+const pl=()=>(scenes[state.scene]||{}).place,has=i=>state.items.includes(i);
+EV.push(
+{id:"bells",cd:99,when:s=>s.tension>=50&&s.omens>=4,es:"La noche de las campanas: suenan sin manos que las toquen. Todo el mundo susurra.",en:"The Night of the Bells: they ring with no hands to toll them. Everyone whispers.",fx:s=>{s.tension=Math.min(100,s.tension+6)}},
+{id:"auction",cd:99,when:s=>pl()==="tavern"&&s.coins>=6&&!has("map"),es:"La subasta de los condenados: pagas 4 monedas por un mapa que alguien quería ver quemado.",en:"The Auction of the Condemned: you pay 4 coins for a map someone wanted burned.",fx:s=>{s.coins-=4;s.items.push("map")}},
+{id:"grain",cd:6,when:s=>pl()==="city"&&s.tension>=45,es:"El motín del grano: los almacenes de Roque son asaltados y los soldados cierran los distritos.",en:"The Grain Riot: Roque's warehouses are stormed and soldiers seal the districts.",fx:s=>{s.tension=Math.min(100,s.tension+8);F().order=cl(F().order-3);F().refugees=cl(F().refugees+2)}},
+{id:"pilgrim",cd:99,when:s=>(pl()==="crypt"||pl()==="desert")&&s.omens>=3,es:"El peregrino sin rostro te susurra un nombre: el de quien escribió la primera mentira.",en:"The Faceless Pilgrim whispers a name: the one who wrote the first lie.",fx:s=>{s.morality.truth=(s.morality.truth||0)+1}},
+{id:"seven",cd:6,when:s=>(pl()==="alley"||pl()==="docks")&&s.heat>=5,es:"La patrulla de los siete te cierra el paso. Escapas con un corte en el brazo.",en:"The Patrol of Seven blocks your way. You escape with a cut on your arm.",fx:s=>{s.hp=Math.max(1,s.hp-1);s.heat=Math.min(10,s.heat+1)}},
+{id:"burnt",cd:99,when:s=>!has("letter")&&s.tension>=30,es:"La carta quemada: entre las cenizas queda un fragmento legible que guardas.",en:"The Burnt Letter: a legible scrap survives in the ashes and you keep it.",fx:s=>{s.items.push("letter")}},
+{id:"ship",cd:99,when:s=>pl()==="docks"&&s.tension>=55,es:"El barco de los muertos zarpa sin tripulación. Su ruta te permite despistar a los vigías.",en:"The Ship of the Dead sails without a crew. Its route lets you shake the watchers.",fx:s=>{s.heat=Math.max(0,s.heat-3)}},
+{id:"eclipse",cd:99,when:s=>(leg().achievements||[]).includes("scene:tres-perspectivas")&&s.tension>=40,es:"El eclipse verde: la ciudad entera contiene el aliento. Sientes que ya viviste esto desde otros ojos.",en:"The Green Eclipse: the whole city holds its breath. You feel you have lived this through other eyes.",fx:s=>{s.hp=Math.min(10,s.hp+2);s.tension=Math.min(100,s.tension+10)}});
+</script>
+<script>
+/* ===== FASE 2e · Origen desbloqueable "El Penitente" ===== */
+OKEY.penitent="nerve";
+(function(){const g=document.querySelector("#intro .modal-grid");if(!g)return;const b=document.createElement("button");b.className="origin";b.dataset.origin="penitent";g.appendChild(b);
+const un=()=>(leg().achievements||[]).some(a=>a.startsWith("origin:"));
+const paint=()=>{const ok=un();b.disabled=!ok;b.style.opacity=ok?1:.55;b.innerHTML=ok?"<b>"+T("El Penitente","The Penitent")+"</b><small>"+T("Temple +2 · Persuasión +1<br>Cargas con deudas que nadie más recuerda.","Nerve +2 · Charm +1<br>You carry debts no one else remembers.")+"</small>":"<b>🔒 "+T("Origen oculto","Hidden origin")+"</b><small>"+T("Se desbloquea al completar una partida con vida.","Unlocks by completing a run alive.")+"</small>"};
+b.onclick=()=>{if(un())start("penitent")};paint();new MutationObserver(paint).observe($("intro"),{attributes:true,attributeFilter:["class"]})})();
+const _s6=start;start=function(o){if(o!=="penitent")return _s6(o);const q=(PROT||"quill")==="quill";_s6(q?"shadow":"penitent");state.origin="penitent";if(q){state.stats={wit:1,charm:2,steel:1,nerve:3};state.coins=8;if(!state.items.includes("herb"))state.items.push("herb");render()}};
+</script>
+<script>
+/* ===== FASE 2f · Prólogo alternativo y escena especial del legado ===== */
+Object.assign(scenes,{
+echoStart:{chapter:"Prólogo alternativo · El eco",place:"crypt",weather:"Noche · Sin viento",title:"Un eco de otra vida",text:["Antes de que empiece la noche sientes que ya has pagado un precio por esta ciudad. No recuerdas cuál, pero la palabra «sacrificio» pesa en tu lengua.","Algo en Acre te reconoce."],choices:[
+{label:"Escuchar el eco",desc:"Verdad +1.",to:"prologue",mor:{truth:1},set:{echo:true}},
+{label:"Ignorarlo y seguir",desc:"+2 monedas.",to:"prologue",effect:{coins:2}}]},
+threeEyes:{chapter:"Escena especial · Tres miradas",place:"city",weather:"Alba · Aire quieto",title:"La ciudad vista desde otros ojos",text:["Por un instante ves Acre como la vería una guía del desierto, un escriba de la Orden y un mentiroso: tres versiones de una misma ciudad que se pudre.","Cuando pasa, entiendes algo que ninguno de los tres sabía por separado."],choices:[
+{label:"Confiar en lo aprendido",desc:"Recuperas 2 de salud.",to:"revelation",effect:{hp:2}},
+{label:"Recordar lo que viste",desc:"Verdad +1 y la sospecha baja.",to:"revelation",mor:{truth:1},effect:{heat:-1}}]}});
+Object.assign(ENSC,{
+echoStart:{chapter:"Alternate Prologue · The Echo",weather:"Night · No wind",title:"An Echo of Another Life",text:["Before the night begins you feel you have already paid a price for this city. You cannot recall which, but the word «sacrifice» weighs on your tongue.","Something in Acre recognises you."],choices:[{label:"Listen to the echo",desc:"Truth +1."},{label:"Ignore it and go on",desc:"+2 coins."}]},
+threeEyes:{chapter:"Special Scene · Three Gazes",weather:"Dawn · Still air",title:"The City Through Other Eyes",text:["For an instant you see Acre as a desert guide, an Order scribe and a liar would: three versions of one rotting city.","When it passes, you understand something none of the three knew alone."],choices:[{label:"Trust what you learned",desc:"Recover 2 health."},{label:"Remember what you saw",desc:"Truth +1 and suspicion drops."}]}});
+const _e7=enter;enter=function(id,note){const a=leg().achievements||[],f=state.flags;
+if(id==="prologue"&&(state.protagonist||"quill")==="quill"&&a.includes("prologue:sacrificio")&&!f.i_prologue){f.i_prologue=1;id="echoStart"}
+else if(id==="revelation"&&a.includes("scene:tres-perspectivas")&&!f.i_eyes){f.i_eyes=1;id="threeEyes"}
+return _e7(id,note)};
+const _rec7=recordEnd;recordEnd=function(id){const first=!state.ended;_rec7(id);if(first&&id==="endingSacrifice"){const l=leg();l.achievements=l.achievements||[];if(!l.achievements.includes("prologue:sacrificio")){l.achievements.push("prologue:sacrificio");saveLeg(l);toast("🏆 prologue:sacrificio")}}};
+</script>
+<script>
+/* ===== FASE 2g · Capítulos II, VI y VII para Yasmin y Anselm ===== */
+Object.assign(scenes,{
+yasminMarket:{chapter:"Capítulo II · Una ciudad dividida",place:"city",weather:"Mediodía · Polvo y moscas",title:"El Mercado de los Desposeídos",text:["En el mercado, el pan cuesta el triple y nadie mira a los ojos. Una niña te ofrece vender el abrigo de su madre.","Reconoces el hambre. En el desierto aprendiste que quien comparte sobrevive más… o muere antes."],choices:[
+{label:"Comprarle el abrigo y dejárselo",desc:"-2 monedas. Misericordia.",to:"preparation",effect:{coins:-2},mor:{mercy:1}},
+{label:"Cambiar tus provisiones por información",desc:"Astucia contra 6.",check:["wit",6],to:"preparation",failureTo:"preparation",rel:{orsolya:1},failure:{heat:1}}]},
+anselmCistern:{chapter:"Capítulo II · Una ciudad dividida",place:"crypt",weather:"Tarde · Goteo constante",title:"La Cisterna de los Olvidados",text:["Los refugiados te reconocen por la túnica. Una mujer te pide que bendigas a su hijo enfermo; un hombre, que le digas si Dios los ha abandonado.","No tienes respuesta para lo segundo. Sí para lo primero."],choices:[
+{label:"Bendecir al niño y quedarte con ellos",desc:"Misericordia. Recuperas 1 de salud.",to:"preparation",mor:{mercy:1},effect:{hp:1}},
+{label:"Prometer que la verdad saldrá a la luz",desc:"Persuasión contra 6.",check:["charm",6],to:"preparation",failureTo:"preparation",mor:{truth:1},failure:{heat:1}}]},
+yasminCrater:{chapter:"Capítulo VI · El corazón de la estrella",place:"desert",weather:"Alba · Luz verde",title:"Las Colinas del Cráter",text:["Llegas al borde del cráter. Abajo, la Linterna late como un corazón enterrado, y junto a ella hay un abrigo que reconoces.","Tu hermano no se mueve. Pero la luz sí te llama por tu nombre."],choices:[
+{label:"Acercarte al abrigo",desc:"Temple contra 7.",check:["nerve",7],to:"yasminFinal",failureTo:"yasminFinal",mor:{truth:1},failure:{hp:-2}},
+{label:"Retroceder y pensar en los que esperan",desc:"Misericordia.",to:"yasminFinal",mor:{mercy:1}}]},
+yasminFinal:{chapter:"Capítulo VII · Acre no perdona",place:"desert",weather:"Amanecer · Silencio",title:"Lo que se queda y lo que se pierde",text:["Comprendes que no se puede salvar a todos. Tu hermano no regresará; los vivos aún pueden hacerlo.","Cualquier cosa que hagas ahora será lo que Acre recuerde de ti."],choices:[
+{label:"Dejar que la luz se apague para proteger a los vivos",desc:"Final como guardiana.",to:"__end",set:{guardian:true,hunter:false}},
+{label:"Entrar en la luz para descubrir qué fue de él",desc:"Final como cazadora.",to:"__end",set:{hunter:true,guardian:false}}]},
+anselmObs:{chapter:"Capítulo VI · El corazón de la estrella",place:"crypt",weather:"Noche · Estrellas inmóviles",title:"El Observatorio Abandonado",text:["En el Observatorio, los manuscritos que nadie quiso quemar explican la verdadera naturaleza de la Linterna: no es una joya, es una puerta.","Roque lo sabía. La Orden lo sabía. Y tú lo escribiste sin entenderlo."],choices:[
+{label:"Estudiar los manuscritos hasta el final",desc:"Astucia contra 7.",check:["wit",7],to:"anselmFinal",failureTo:"anselmFinal",mor:{truth:1},failure:{hp:-1}},
+{label:"Rezar antes de decidir",desc:"Temple. Recuperas 1 de salud.",to:"anselmFinal",effect:{hp:1}}]},
+anselmFinal:{chapter:"Capítulo VII · Acre no perdona",place:"palace",weather:"Amanecer · Campanas",title:"La última palabra",text:["Tienes la pluma, las pruebas y la mirada de la ciudad.","Una fe puede ser refugio o instrumento. Hoy decides cuál será la tuya."],choices:[
+{label:"Revelar todo, aunque te condenen",desc:"Final como hereje.",to:"__end",set:{heretic:true,keeper:false}},
+{label:"Custodiar la Linterna en silencio",desc:"Final como custodio.",to:"__end",set:{keeper:true,heretic:false}}]}});
+Object.assign(ENSC,{
+yasminMarket:{chapter:"Chapter II · A Divided City",weather:"Noon · Dust and flies",title:"The Market of the Dispossessed",text:["At the market bread costs triple and nobody meets your eyes. A girl offers to sell her mother's coat.","You know hunger. In the desert you learned that whoever shares survives longer… or dies sooner."],choices:[{label:"Buy the coat and leave it with her",desc:"-2 coins. Mercy."},{label:"Trade your supplies for information",desc:"Wit vs 6."}]},
+anselmCistern:{chapter:"Chapter II · A Divided City",weather:"Afternoon · Constant dripping",title:"The Cistern of the Forgotten",text:["The refugees know you by your habit. A woman asks you to bless her sick child; a man, to tell him whether God has abandoned them.","You have no answer for the second. You do for the first."],choices:[{label:"Bless the child and stay with them",desc:"Mercy. Recover 1 health."},{label:"Promise the truth will come to light",desc:"Charm vs 6."}]},
+yasminCrater:{chapter:"Chapter VI · The Heart of the Star",weather:"Dawn · Green light",title:"The Crater Hills",text:["You reach the crater's rim. Below, the Lantern throbs like a buried heart, and beside it lies a coat you recognise.","Your brother does not move. But the light calls your name."],choices:[{label:"Approach the coat",desc:"Nerve vs 7."},{label:"Step back and think of those waiting",desc:"Mercy."}]},
+yasminFinal:{chapter:"Chapter VII · Acre Does Not Forgive",weather:"Sunrise · Silence",title:"What Stays and What Is Lost",text:["You understand not everyone can be saved. Your brother will not return; the living still can.","Whatever you do now is what Acre will remember of you."],choices:[{label:"Let the light fade to protect the living",desc:"Ending as guardian."},{label:"Enter the light to learn what became of him",desc:"Ending as hunter."}]},
+anselmObs:{chapter:"Chapter VI · The Heart of the Star",weather:"Night · Motionless stars",title:"The Abandoned Observatory",text:["In the Observatory, the manuscripts nobody wanted to burn explain the Lantern's true nature: not a jewel, a door.","Roque knew. The Order knew. And you wrote it down without understanding."],choices:[{label:"Study the manuscripts to the end",desc:"Wit vs 7."},{label:"Pray before deciding",desc:"Nerve. Recover 1 health."}]},
+anselmFinal:{chapter:"Chapter VII · Acre Does Not Forgive",weather:"Sunrise · Bells",title:"The Last Word",text:["You have the pen, the proof and the city's gaze.","A faith can be shelter or instrument. Today you decide which yours will be."],choices:[{label:"Reveal everything, even if they condemn you",desc:"Ending as heretic."},{label:"Guard the Lantern in silence",desc:"Ending as keeper."}]}});
+scenes.yasminTrail.choices.forEach(c=>{c.to=c.failureTo="yasminMarket"});scenes.anselmDoc.choices.forEach(c=>{c.to=c.failureTo="anselmCistern"});
+const _c8=choose;choose=function(c){if(c&&(c.to==="__end"||c.failureTo==="__end")){const e=state.flags.pendingEnd||"endingSacrifice";c={...c,to:c.to==="__end"?e:c.to,failureTo:c.failureTo==="__end"?e:c.failureTo}}return _c8(c)};
+const _e8=enter;enter=function(id,note){const p=state.protagonist,sc=scenes[id];
+if((p==="yasmin"||p==="anselm")&&sc&&sc.end&&id!=="endingLost"&&id!=="endingCaught"&&!state.flags.i_end){state.flags.i_end=1;state.flags.pendingEnd=id;id=p==="yasmin"?"yasminCrater":"anselmObs"}
+return _e8(id,note)};
+</script>
+<script>
+/* ===== FASE 2i · Iconos SVG y disparadores de animación (sin tocar el HTML base) ===== */
+(function(){
+const SV=(p,c="")=>`<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const ICO={
+heart:SV('<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8.2 3.3 4.5 6.9 4.5c2.1 0 3.5 1.2 5.1 3.1 1.6-1.9 3-3.1 5.1-3.1 3.6 0 5.5 3.7 4.2 6.8C19.5 15.9 12 20.5 12 20.5z"/>',"heart"),
+coin:SV('<circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M9.5 9.5c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.6-1 1.5-2.5 1.5-2.5.5-2.5 1.6 1 1.6 2.5 1.6 2.5-.6 2.5-1.6"/>',"coin"),
+heat:SV('<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5.5 1-8.5z"/>',"heat"),
+wit:SV('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>'),
+charm:SV('<path d="M4 6h16v9H9l-5 4z"/>'),
+steel:SV('<path d="M4 20l9-9M13 5l6 6-3 3-6-6zM6 18l-2 2"/>'),
+nerve:SV('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>')};
+const map={"Salud":ICO.heart,"Monedas":ICO.coin,"Sospecha":ICO.heat};
+const tmap={"Astucia":ICO.wit,"Persuasión":ICO.charm,"Acero":ICO.steel,"Temple":ICO.nerve};
+function decorate(){
+ document.querySelectorAll(".stat>span:first-child").forEach(s=>{const k=s.textContent.trim();if(map[k]&&!s.querySelector("svg"))s.insertAdjacentHTML("afterbegin",map[k])});
+ document.querySelectorAll(".trait span").forEach(s=>{const k=s.textContent.trim();if(tmap[k]&&!s.querySelector("svg"))s.insertAdjacentHTML("afterbegin",tmap[k])});
+}
+const prev={hp:null,heat:null,coins:null};
+function pulse(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),1200)}
+const _rs=renderStatus;renderStatus=function(){_rs();decorate();
+ if(prev.hp!==null){
+  if(state.hp<prev.hp)pulse(document.querySelector(".stat:first-child"),"hurt");
+  else if(state.hp>prev.hp)pulse(document.querySelector(".stat:first-child"),"heal");
+  if(state.heat>prev.heat&&state.heat>=5)pulse(document.querySelectorAll(".stat")[2],"alarm");
+ }
+ prev.hp=state.hp;prev.heat=state.heat;prev.coins=state.coins};
+const _rd=render;render=function(){_rd();decorate()};
+decorate();renderStatus();
+})();
+</script>
+<script>
+/* ===== FASE 3 · Revelación de la Linterna para todos, origen místico e hilos unidos ===== */
+Object.assign(scenes,{
+lanternTruth:{chapter:"Interludio · El diario del preceptor",place:"palace",weather:"Madrugada · Lámparas apagadas",title:"La cerradura de la luz",text:["Entre los papeles de un preceptor anterior encuentras un diario encuadernado en cuero verde. Su última página dice lo que Anselm sospechaba y Yasmin temía: la Linterna no es una joya ni una reliquia. Es una puerta, y el marco de metal que la sostiene funciona como una cerradura. Cada vez que alguien la desea con fuerza, la cerradura cede un poco.","Sobre la estrella, el preceptor escribió solo una frase: «Nadie sabe de dónde cayó. Los que lo saben no tienen boca para decirlo». Algunos cronistas hablan de un cielo roto; los monjes, de un sueño de algo sin nombre. Los Huecos callan, pero cuando la nombran, lo hacen con una palabra que ningún oído humano puede repetir. Lo único cierto es que la luz llegó porque alguien, o algo, la llamó."],choices:[
+{label:"Llevar el diario a Orsolya",desc:"+3 monedas. Vínculo con la Red de Orsolya.",to:"docks",effect:{coins:3},rel:{orsolya:1},set:{knowsDoor:true}},
+{label:"Quemar el diario sin terminar de leerlo",desc:"Verdad +1. Nadie más sabrá lo que dice.",to:"docks",mor:{truth:1},set:{knowsDoor:true}}]}});
+Object.assign(ENSC,{
+lanternTruth:{chapter:"Interlude · The Preceptor's Diary",weather:"Before dawn · Lamps out",title:"The Lock of Light",text:["Among an earlier preceptor's papers you find a diary bound in green leather. Its last page says what Anselm suspected and Yasmin feared: the Lantern is not a jewel or a relic. It is a door, and the metal frame that holds it works as a lock. Each time someone desires it strongly enough, the lock gives way a little.","About the star the preceptor wrote a single line: «No one knows where it fell. Those who know have no mouth to say it». Some chroniclers speak of a broken sky; the monks, of a dream of something nameless. The Hollows are silent, but when they name it they use a word no human ear can repeat. The only certainty is that the light came because someone, or something, called it."],choices:[{label:"Take the diary to Orsolya",desc:"+3 coins. A bond with Orsolya's Network."},{label:"Burn the diary before finishing it",desc:"Truth +1. No one else will know what it said."}]}});
+const _e11=enter;
+enter=function(id,note){
+ if(id==="docks"&&!(state.flags&&state.flags.lanternTruth)&&!(scenes[state.scene]&&scenes[state.scene].end)){state.flags.lanternTruth=1;id="lanternTruth"}
+ return _e11(id,note)};
+const _ep11=epilogue;
+epilogue=function(){
+ const h=_ep11(),f=state.flags||{},p=state.protagonist||"quill",i=h.lastIndexOf("</div>");
+ const L=[];
+ if(p!=="yasmin")L.push(f.hunter?T("Yasmin entró en la luz para encontrar a su hermano; nadie ha vuelto a verla. Su hermano, dicen, le hizo una señal desde el otro lado.","Yasmin walked into the light to find her brother; no one has seen her since. Her brother, they say, signalled her from the other side."):T("El hermano de Yasmin duerme en la luz, a salvo de la guerra. Quien pasa por el cráter a veces escucha su nombre.","Yasmin's brother sleeps in the light, safe from the war. Travellers near the crater sometimes hear his name."));
+ L.push(f.lanternTruth||f.knowsDoor?T("Quien leyó el diario del preceptor sabe que la Linterna es una puerta. Pocos la cruzaron, y nadie ha vuelto a contarlo.","Whoever read the preceptor's diary knows the Lantern is a door. Few have crossed it, and none have come back to tell."):T("La Linterna sigue siendo una joya para los que no la miran de cerca. Su cerradura ya se abrió un poco.","The Lantern is still a jewel to those who never look closely. Its lock has already opened a little."));
+ L.push(T("Del origen de la estrella se dice que fue un fragmento de un cielo roto, o el sueño de algo sin nombre. Nadie puede asegurarlo. Los Huecos esperan al otro lado, repitiendo una palabra que nadie sabe pronunciar.","Of the star's origin it is said to be a fragment of a broken sky, or the dream of something nameless. No one can be sure. The Hollows wait on the other side, repeating a word no one can pronounce."));
+ L.push(f.knowsDoor?T("Los Huecos recuerdan tu nombre. No lo pronuncian: lo esperan.","The Hollows remember your name. They do not speak it; they wait for it."):T("Los Huecos siguen al otro lado del cielo, esperando otra señal.","The Hollows still wait beyond the sky for another signal."));
+ return h.slice(0,i)+L.map(x=>`<p>${x}</p>`).join("")+h.slice(i)};
+</script>
+<script>
+/* ===== FASE 4 · Los Huecos como eje de la trama y explicación mística de la estrella ===== */
+Object.assign(scenes,{
+hollowsRevelation:{chapter:"Interludio · Los que escucharon",place:"crypt",weather:"Noche sin estrellas",title:"Los Huecos hablan",text:["Una figura se acerca desde la oscuridad de la cripta. Tiene la altura de un hombre y la voz de varios a la vez. Dice que no es un enemigo, sino alguien que estuvo cerca del cráter el día que cayó la estrella y no regresó con su nombre.","«Escuchamos antes que nadie», dice. «Y lo que escuchamos nos quitó lo que éramos. Ahora somos el hueco que dejó». Señala tu pecho. «Tú también tienes un eco. Lo sientes cuando la Linterna te llama»."],choices:[
+{label:"Preguntar cómo recuperar tu nombre",desc:"Verdad +1.",to:"starExplained",mor:{truth:1},set:{hollowTalk:true}},
+{label:"Ofrecer un pacto a los Huecos",desc:"Ambición +1. Vínculo con la Red de Orsolya.",to:"starExplained",mor:{ambition:1},rel:{orsolya:1},set:{hollowPact:true}},
+{label:"Negarte a escuchar y marcharte",desc:"Pierdes 1 de salud.",to:"starExplained",effect:{hp:-1},set:{hollowWar:true}}]},
+starExplained:{chapter:"Interludio · La estrella y su llamada",place:"palace",weather:"Madrugada · Viento del este",title:"Lo que cayó del cielo",text:["Lo que cayó no fue una piedra. Fue un oído: una parte de algo que escucha desde el otro lado del cielo, enviada para oír a quien reza en voz alta. El cielo tiene una grieta, y por ella bajó.","Al tocar el suelo, la luz tomó los nombres de quienes estaban en el cráter, y con ellos se formaron los Huecos. La Linterna es la lente con la que el oído enfoca la ciudad. Abrirla no abre una puerta al cielo: abre la ciudad al cielo. Nadie sabe si ese oído quiere hablar o solo escuchar. Los Huecos creen que espera una respuesta."],choices:[
+{label:"Destruir la lente",desc:"Cierra el oído, pero los nombres perdidos no regresan.",to:"docks",set:{lensDestroyed:true}},
+{label:"Usar la lente para escuchar",desc:"Ambición +1. La ciudad escuchará al cielo.",to:"docks",mor:{ambition:1},set:{lensUsed:true}},
+{label:"No tocar nada y dejar la lente donde está",desc:"Temple. La lente sigue sin custodio.",to:"docks",set:{lensLeft:true}}]}});
+Object.assign(ENSC,{
+hollowsRevelation:{chapter:"Interlude · Those Who Listened",weather:"Night without stars",title:"The Hollows Speak",text:["A figure approaches from the dark of the crypt. It has the height of a man and the voice of several at once. It says it is not an enemy, but someone who stood near the crater the day the star fell and never came back with a name.","«We listened before anyone», it says. «And what we heard took what we were. Now we are the hollow it left». It points at your chest. «You have an echo too. You feel it when the Lantern calls you»."],choices:[{label:"Ask how to recover your name",desc:"Truth +1."},{label:"Offer the Hollows a pact",desc:"Ambition +1. A bond with Orsolya's Network."},{label:"Refuse to listen and leave",desc:"You lose 1 health."}]},
+starExplained:{chapter:"Interlude · The Star and Its Call",weather:"Before dawn · East wind",title:"What Fell From the Sky",text:["What fell was not a stone. It was an ear: a part of something that listens from beyond the sky, sent to hear whoever prays aloud. The sky has a crack, and through it it came down.","On touching the ground the light took the names of those at the crater, and from them the Hollows were formed. The Lantern is the lens through which the ear focuses on the city. Opening it does not open a door to the sky: it opens the city to the sky. No one knows whether that ear wants to speak or only to listen. The Hollows believe it waits for an answer."],choices:[{label:"Destroy the lens",desc:"Closes the ear, but the lost names do not return."},{label:"Use the lens to listen",desc:"Ambition +1. The city will listen to the sky."},{label:"Touch nothing and leave the lens where it is",desc:"Steadiness. The lens stays unguarded."}]}});
+const _e12=enter;
+enter=function(id,note){
+ if(id==="docks"&&state.flags&&state.flags.lanternTruth&&!state.flags.hollowReveal&&!(scenes[state.scene]&&scenes[state.scene].end)){state.flags.hollowReveal=1;id="hollowsRevelation"}
+ return _e12(id,note)};
+const _ep12=epilogue;
+epilogue=function(){
+ const h=_ep12(),f=state.flags||{},i=h.lastIndexOf("</div>"),L=[];
+ if(f.hollowPact)L.push(T("Los Huecos negocian con Orsolya y caminan por las calles con rostros que nadie reconoce.","The Hollows bargain with Orsolya and walk the streets wearing faces no one recognises."));
+ else if(f.hollowWar)L.push(T("Los Huecos rondan Acre cada noche sin luz, y nadie sabe ya quién los llama.","The Hollows wander Acre every night without light, and no one knows who calls them anymore."));
+ else if(f.hollowTalk)L.push(T("Algunos Huecos recuperan un nombre perdido, y lo llevan como una herida que no cierra.","Some Hollows recover a lost name and carry it like a wound that will not close."));
+ if(f.lensUsed)L.push(T("La ciudad escucha al cielo: en las noches despejadas, las campanas responden a una voz que nadie canta.","The city listens to the sky: on clear nights the bells answer a voice no one sings."));
+ else if(f.lensDestroyed)L.push(T("La lente quedó rota. El oído se cerró, pero los nombres perdidos no regresaron.","The lens lies broken. The ear is closed, but the lost names did not return."));
+ else if(f.lensLeft)L.push(T("La lente sigue en el palacio, cubierta de polvo y de rezos.","The lens remains in the palace, under dust and prayers."));
+ return h.slice(0,i)+L.map(x=>`<p>${x}</p>`).join("")+h.slice(i)};
+</script>
+<script>
+/* ===== FASE 5 · Encuentros con los Huecos que exigen astucia y engaño, y explicación profunda de la estrella como recompensa ===== */
+Object.assign(scenes,{
+hollowLair:{chapter:"Capítulo IV · La cisterna de los nombres",place:"crypt",weather:"Noche · Agua negra",title:"El libro de los nombres",text:["Bajo la Cisterna, los Huecos guardan un libro de nombres. Sus páginas están en blanco, pero las letras aparecen y se borran cuando alguien piensa en ellas.","Un centinela sin rostro impide el paso. No te ataca: espera a que demuestres que tienes algo que ofrecer o algo que robar."],choices:[
+{label:"Fingir ser un mensajero de Orsolya con un sello falso",desc:"Persuasión contra 7. Engaño.",check:["charm",7],to:"mysteryVault",failureTo:"mysteryVault",success:{flags:{hollowSeal:true}},failure:{hp:-1,heat:1}},
+{label:"Esperar el cambio de guardia y robar el libro",desc:"Astucia contra 6. Sigilo y engaño.",check:["wit",6],to:"mysteryVault",failureTo:"mysteryVault",success:{flags:{stoleBook:true}},failure:{hp:-1}},
+{label:"Ofrecer tu nombre a cambio de paso",desc:"Ambición +1. Pierdes algo de ti.",to:"mysteryVault",mor:{ambition:1},flags:{offeredName:true}}]},
+mysteryVault:{chapter:"Capítulo IV · El archivo de la Orden",place:"palace",weather:"Medianoche · Velas consumidas",title:"Tres preguntas sin respuesta",text:["En el archivo de la Orden hay manuscritos que nadie quiso leer. Tres preguntas aparecen una y otra vez: qué abrió la grieta del cielo, quién escucha desde el otro lado y por qué el cielo respondió.","Un archivero temeroso sabe las respuestas, pero cobra cada una con una mentira."],choices:[
+{label:"Descifrar la grieta en las cartas de Roque",desc:"Astucia contra 8. Descubres la causa.",check:["wit",8],to:"starExplained",failureTo:"starExplained",success:{flags:{knowsCrack:true}},failure:{heat:1}},
+{label:"Sobornar al archivero para que hable del oído",desc:"Persuasión contra 8. Engaño y dinero.",check:["charm",8],to:"starExplained",failureTo:"starExplained",success:{flags:{knowsCrack:true,knowsEar:true}},failure:{heat:2}},
+{label:"Cerrar el archivo y no buscar más",desc:"No hay recompensa.",to:"starExplained"}]},
+starDeep:{chapter:"Interludio · La oración que abrió el cielo",place:"palace",weather:"Madrugada · Campanas sin manos",title:"La oración que abrió el cielo",text:["La grieta no la hizo el cielo. La hizo una ciudad que rezó demasiado fuerte. Durante siete noches los cruzados cantaron victoria, y cada nombre gritado en las iglesias improvisadas era un hilo tirado de algo que no se ve.","En la octava noche, las campanas de la Orden sonaron solas. El cielo respondió. El oído bajó para escuchar aquella súplica y encontró una ciudad que no sabía pedir otra cosa que no morir. La estrella no es un castigo: es una respuesta mal entendida.","Los Huecos no son monstruos. Son los nombres que el oído tomó para entender a los humanos, y quieren volver a ser alguien. Por eso la lente importa: quien la controla decide si el oído recibe una oración o un grito."],choices:[
+{label:"Destruir la lente",desc:"Cierra el oído, pero los nombres perdidos no regresan.",to:"docks",set:{lensDestroyed:true}},
+{label:"Usar la lente para escuchar",desc:"Ambición +1. La ciudad escuchará al cielo.",to:"docks",mor:{ambition:1},set:{lensUsed:true}},
+{label:"No tocar nada y dejar la lente donde está",desc:"Temple. La lente sigue sin custodio.",to:"docks",set:{lensLeft:true}}]}});
+Object.assign(ENSC,{
+hollowLair:{chapter:"Chapter IV · The Cistern of Names",weather:"Night · Black water",title:"The Book of Names",text:["Beneath the Cistern the Hollows keep a book of names. Its pages are blank, but letters surface and vanish whenever someone thinks about them.","A faceless sentry blocks the way. It does not attack: it waits for you to prove you have something to offer or something to steal."],choices:[{label:"Pose as Orsolya's messenger with a false seal",desc:"Charm vs 7. Deception."},{label:"Wait for the guard change and steal the book",desc:"Wit vs 6. Stealth and deceit."},{label:"Offer your name in exchange for passage",desc:"Ambition +1. You lose a part of yourself."}]},
+mysteryVault:{chapter:"Chapter IV · The Order's Archive",weather:"Midnight · Spent candles",title:"Three Questions Without Answers",text:["In the Order's archive lie manuscripts no one wanted to read. Three questions recur: what opened the crack in the sky, who listens from beyond, and why the sky answered.","A frightened archivist knows the answers, but charges for each one with a lie."],choices:[{label:"Decipher the crack in Roque's letters",desc:"Wit vs 8. You learn the cause."},{label:"Bribe the archivist to speak of the ear",desc:"Charm vs 8. Deception and money."},{label:"Close the archive and seek no more",desc:"No reward."}]},
+starDeep:{chapter:"Interlude · The Prayer That Opened the Sky",weather:"Before dawn · Bells without hands",title:"The Prayer That Opened the Sky",text:["The crack was not made by the sky. It was made by a city that prayed too loudly. For seven nights the crusaders sang victory, and every name shouted in the makeshift churches was a thread pulled from something unseen.","On the eighth night the Order's bells rang by themselves. The sky answered. The ear came down to hear that plea and found a city that knew how to ask for nothing but not to die. The star is not a punishment: it is a misunderstood answer.","The Hollows are not monsters. They are the names the ear took to understand humans, and they wish to be someone again. That is why the lens matters: whoever controls it decides whether the ear receives a prayer or a cry."],choices:[{label:"Destroy the lens",desc:"Closes the ear, but the lost names do not return."},{label:"Use the lens to listen",desc:"Ambition +1. The city will listen to the sky."},{label:"Touch nothing and leave the lens where it is",desc:"Steadiness. The lens stays unguarded."}]}});
+// Los Huecos ahora conducen a la cisterna y al archivo
+scenes.hollowsRevelation.choices.forEach(c=>{c.to="hollowLair"});
+// Enlace de exploración: la explicación profunda solo se revela con el conocimiento del archivo
+const _e13=enter;
+enter=function(id,note){
+ const f=state.flags||{};
+ if(id==="starExplained"&&f.knowsCrack)id="starDeep";
+ return _e13(id,note)};
+const _ep13=epilogue;
+epilogue=function(){
+ const h=_ep13(),f=state.flags||{},i=h.lastIndexOf("</div>"),L=[];
+ if(f.stoleBook)L.push(T("El libro de los nombres sigue robado, y alguien en Acre lo lee cada noche en voz baja.","The book of names remains stolen, and someone in Acre reads it aloud each night."));
+ if(f.offeredName)L.push(T("Diste tu nombre a los Huecos. A veces alguien lo pronuncia en la cisterna, sin saber de quién es.","You gave your name to the Hollows. Sometimes someone speaks it in the cistern, unaware whose it is."));
+ if(f.knowsCrack)L.push(T("Se sabe que la ciudad rezó demasiado fuerte. Nadie quiere creerlo, pero las campanas siguen sonando solas.","It is known the city prayed too loudly. No one wants to believe it, yet the bells still ring by themselves."));
+ return h.slice(0,i)+L.map(x=>`<p>${x}</p>`).join("")+h.slice(i)};
+</script>
+<script>
+/* ===== FASE 6 · Cuarta revelación (quién escucha), armonización y animaciones de revelaciones ===== */
+Object.assign(scenes,{
+earReveal:{chapter:"Interludio · El que aprendió a escuchar",place:"palace",weather:"Noche · Silencio absoluto",title:"El oído no tiene nombre",text:["Cuando la lente vibra, el oído habla por primera vez con una voz que no sale de ninguna garganta. Los Huecos lo llaman «el que aprendió a escuchar». No es un dios ni un enemigo: es un lector de lo que nunca se dijo. Escucha plegarias guardadas, mentiras no confesadas y nombres que nadie se atreve a pronunciar.","Por eso encontró a Quill. Un falsificador fabrica palabras que nadie pronunció; el oído reconoce esa costumbre. Y por eso también escuchó a Yasmin llamar a su hermano, y a Anselm copiar cartas que no le pertenecían. Todos le dieron algo que escuchar. Ninguno le dio una respuesta."],choices:[
+{label:"Hablarle al oído con la verdad",desc:"Verdad +2. El oído recuerda tu nombre tal como es.",to:"docks",mor:{truth:2},set:{earTalk:true}},
+{label:"Mentirle, como sabes hacerlo",desc:"Ambición +1. El oído aprende de ti, y eso es peligroso.",to:"docks",mor:{ambition:1},set:{earLied:true}},
+{label:"Callar y dejar que lea tu silencio",desc:"Temple. Lo que no dices también es una respuesta.",to:"docks",set:{earSilent:true}}]}});
+Object.assign(ENSC,{
+earReveal:{chapter:"Interlude · The One Who Learned to Listen",weather:"Night · Utter silence",title:"The Ear Has No Name",text:["When the lens trembles, the ear speaks for the first time with a voice that comes from no throat. The Hollows call it «the one who learned to listen». It is neither a god nor an enemy: it is a reader of what was never said. It hears stored prayers, unconfessed lies and names no one dares to speak.","That is why it found Quill. A forger fabricates words no one uttered; the ear recognises that habit. It is also why it heard Yasmin call her brother, and Anselm copy letters that were not his. Each gave it something to hear. None gave it an answer."],choices:[{label:"Speak to the ear with the truth",desc:"Truth +2. The ear remembers your name as it is."},{label:"Lie to it, as you know how",desc:"Ambition +1. The ear learns from you, and that is dangerous."},{label:"Stay silent and let it read your silence",desc:"Steadiness. What you do not say is also an answer."}]}});
+const _e14=enter;
+enter=function(id,note){
+ const f=state.flags||{};
+ if(id==="docks"&&f.knowsCrack&&!f.earSeen&&!(scenes[state.scene]&&scenes[state.scene].end)){f.earSeen=1;id="earReveal"}
+ const cur=state.scene;
+ const r=_e14(id,note);
+ return r};
+const _render14=render;
+const REVEAL=["lanternTruth","hollowsRevelation","starDeep","earReveal"];
+render=function(){_render14();const on=REVEAL.includes(state.scene);
+ if(on&&!document.body.classList.contains("revelation")){document.body.classList.add("revelation");setTimeout(()=>document.body.classList.remove("revelation"),4200)}
+};
 </script>
 </body>
 </html>
